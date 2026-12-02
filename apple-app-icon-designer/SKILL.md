@@ -90,6 +90,15 @@ renderer="$composer/Contents/Executables/ictool"
   --platform iOS --rendition Default --width 64 --height 64 --scale 1
 ```
 
+Preserve Icon Composer's `icon.json` serialization when generating a document
+or replacing an existing icon. Use a native save or a writer that reproduces
+the reference file byte for byte on a no-op round trip. On macOS, Foundation
+`JSONEncoder` with `.prettyPrinted` and `.sortedKeys` can match Composer's format.
+Write the returned bytes directly so the writer controls the final newline.
+Compare the candidate with the destination's original file using both a raw
+diff and parsed JSON. Check that unchanged settings retain their original text
+and that changes to layer order, assets and appearance match the design.
+
 When integration is requested, confirm the intended target selects the icon
 and build it. Deliver the actual files produced and identify the appearances
 and targets checked. If Composer rendering is unavailable, hand over the
