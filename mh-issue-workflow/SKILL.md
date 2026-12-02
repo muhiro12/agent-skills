@@ -34,6 +34,12 @@ current instructions require otherwise.
 Keep private planning and background out of public Issue bodies, comments, and
 Project fields. A private Project does not make its source public Issue private.
 
+When carrying a proposal across repositories, write each Issue for its own
+maintainers. Explain the local problem, ground the preferred approach in that
+repository's code or workflow, and preserve its status as a proposal until
+adopted there. Omit the originating project and discussion unless readers need
+that context for an actual dependency or the user requests attribution.
+
 ## Perform the Requested Operation
 
 Use an available GitHub connection, official API, or `gh`; do not add credentials,
