@@ -91,6 +91,7 @@ English, action-focused, and usable from a fresh clone.
 
 - `app-store-release-notes-writer`: Generates App Store Connect-ready release notes across supported locales from a git range and project localization settings.
 - `app-store-release-preparer`: Prepares versions, localized release notes, descriptions, and screenshots through Apogee with read-back verification and resumable deferred work.
+- `apple-app-icon-designer`: Develops app icon concepts, editable Keynote layers, and Liquid Glass icons in Icon Composer.
 - `apple-hig-ui-guardian`: Audits and repairs Apple-platform UI work against Apple's Human Interface Guidelines.
 - `apple-intelligence-dev`: Builds and evaluates Apple Intelligence features with current Apple guidance, grounded generation, lifecycle safety, and platform-specific evidence.
 - `apple-ios-dev-flow`: Orchestrates the owner's Apple development workflow using personal principles, MH Swift style, reference architecture, and reusable platform specialists.
@@ -140,7 +141,7 @@ intended audience; they do not imply dependence on one owner's environment.
 General specialists receive constraints from the current task and repository.
 They must not select a particular owner's personal profile or private records.
 
-`mh-issue-workflow`, `mh-swift-style`, `respect-incomes-architecture`,
+`apple-app-icon-designer`, `mh-issue-workflow`, `mh-swift-style`, `respect-incomes-architecture`,
 `apple-ios-dev-flow`, and
 `organize-photos-for-line-sharing` intentionally encode personal choices. These
 profiles can travel with their user and depend on reusable specialists; the

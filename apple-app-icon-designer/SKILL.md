@@ -1,0 +1,100 @@
+---
+name: apple-app-icon-designer
+description: Design or refresh Apple app icons, from motif and palette ideas to editable Keynote artwork, separate layers, or a verified Icon Composer document. Use for app identity and Liquid Glass app icons.
+---
+
+# Apple App Icon Designer
+
+Work to the requested endpoint. A concept can end with a sketch or a written
+direction. A parts request should leave usable artwork. A finished icon should
+leave an editable `.icon` and a preview. Include Xcode integration when requested.
+Choose the next reversible design step when the brief leaves room to explore.
+
+## Find the motif
+
+Read the app's description or the relevant product screen. Identify the one
+action or outcome someone should recognize on the Home Screen. For a refresh,
+inspect the current icon and identify the silhouette or color people already
+recognize. Copy selected reference documents and assets into a private working
+directory before opening them. Keep the copies outside the shared skill.
+
+For a family of icons built around animals, pair one concrete symbol of the
+app's purpose with an animal whose pose, direction or outline relates to it.
+For the owner's icon family, build both the animal and the functional motif
+from existing Keynote shapes. Verify the shape names in the installed library
+before proposing a pairing. Identify composites by their actual parts, such
+as five copies of one line for a tally. Start with the animal facing left.
+Respect motif exclusions and consider silhouettes already used by sibling apps.
+When flipping
+a pose, realign its feet or the object it carries, and preserve the meaning
+of directional details such as clock hands.
+Try changing the overlap or using negative space so the two read as one mark.
+Start with a Keynote or Icon Composer palette swatch on the foreground or
+background. Try a solid fill before judging whether a gradient improves the
+silhouette. For alternative concepts, explain what each pairing communicates
+and why the leading choice reads well at a small size. To explore a white-led
+version, vary the foreground and background placement of white and the same
+brand color in the default appearance, keeping system tint separate.
+
+## Prepare editable parts
+
+Use a new Keynote document or a working copy for layout. A square slide allows
+the composition to carry into Composer. Search the shape library by object and
+animal, try flips and scale changes, and keep an editable composite for revision.
+Use other artwork only when the brief explicitly allows it.
+
+Decide what will move, recolor or receive glass independently. For Keynote PNG
+layers, duplicate the composed slide once per part, retain just that part in
+place, set the background to No Fill, and export the working slides as PNGs
+with transparency. Check the actual pixel dimensions, transparent margins and
+visible content of each export. Keep the same canvas across layers so their
+registration survives import. For vector originals, use SVG when supported.
+Give the files meaningful names in back-to-front order. Leave the platform
+mask, lighting, shadows and glass effects to Composer.
+
+On a Mac, Keynote's AppleScript export can automate the per-slide PNG step.
+With the working copy open in Keynote, use
+`export workingDocument to exportFolder as slide images with properties {image format:PNG}`
+inside its application block. Set `workingDocument` to the specific copy and
+`exportFolder` to a fresh output path. Transparency comes from the slide
+background. Inspect the alpha channel to catch an opaque or entirely empty layer.
+
+With the handoff, identify where each shape came from, such as a Keynote library
+shape, a supplied file, or an original drawing. Keep any unresolved permission
+question available for the owner's pre-release decision. Continue requested
+design trials with the owner's chosen materials.
+
+## Assemble and check
+
+Import the parts into Icon Composer or work on a copy of the supplied
+`.icon`. Use its grid to refine scale, alignment and overlap. Group parts that
+share a glass treatment. Adjust the background, tint and translucency against
+the actual silhouette. When matching an icon family, render copies of its
+existing icons and inspect which surface carries the accent color, how layers
+are grouped, and the fill, translucency and shadow settings. Try those values
+on the new artwork and check highlights and overlapping edges in the default
+appearance at Home Screen size. Check dark, tinted and clear appearances where
+supported, and the circular crop when Apple Watch is in scope. Inspect a
+Home Screen-sized preview for merged outlines, lost details and weak contrast.
+
+Open or render the saved document with the installed Apple tools. Compare
+overlapping shapes with the source composition. A valid document can still
+hide a foreground shape behind its backing layer. For command-line previews
+on a Mac, the Icon Composer app bundled with the selected Xcode may include
+an export tool. Check its help for supported arguments. For example:
+
+```sh
+composer="$(xcode-select -p)/../Applications/Icon Composer.app"
+renderer="$composer/Contents/Executables/ictool"
+"$renderer" MyIcon.icon --export-image --output-file Preview.png \
+  --platform iOS --rendition Default --width 64 --height 64 --scale 1
+```
+
+When integration is requested, confirm the intended target selects the icon
+and build it. Deliver the actual files produced and identify the appearances
+and targets checked. If Composer rendering is unavailable, hand over the
+layers with their order, placement and fill settings, and identify the
+remaining visual check.
+
+See Apple's [Icon Composer workflow](https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer)
+for current canvas, export and integration guidance.

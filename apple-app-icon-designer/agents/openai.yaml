@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple App Icon Designer"
+  short_description: "Design layered app icons with Keynote and Icon Composer"
+  default_prompt: "Use $apple-app-icon-designer to design or refine my app icon through the requested stage."
