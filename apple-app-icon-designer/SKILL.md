@@ -98,6 +98,11 @@ Review clean native renders for supported targets. Label prospective-platform
 geometry checks separately from native rendering or device verification.
 Keep a shared silhouette and adjust a platform's layout when a key feature clips or disappears.
 
+For a placement review, show the clean icon and its guide overlay side by
+side, plus a native Home Screen-sized render. When comparing scale, spacing
+or tilt, keep the palette and materials constant so the shapes can be judged
+at a glance.
+
 Group parts that share a glass treatment. Adjust the background, tint and
 translucency against the actual silhouette. When matching an icon family,
 render copies of its existing icons and inspect which surface carries the accent color, how layers
@@ -128,6 +133,13 @@ Write the returned bytes directly so the writer controls the final newline.
 Compare the candidate with the destination's original file using both a raw
 diff and parsed JSON. Check that unchanged settings retain their original text
 and that changes to layer order, assets and appearance match the design.
+
+When the owner accepts the composition and reserves color for a later pass,
+apply the chosen artwork and transforms to the existing editable icon. Keep
+the existing appearance settings as the starting point for handoff. Once the
+owner shares the recolored document, compare it with that exact baseline and
+render both at the same size and appearance. Use the observed changes and the
+owner's feedback to decide which lessons carry over to future icons.
 
 When integration is requested, confirm the intended target selects the icon
 and build it. Deliver the actual files produced and identify the appearances
