@@ -67,15 +67,25 @@ design trials with the owner's chosen materials.
 ## Assemble and check
 
 Import the parts into Icon Composer or work on a copy of the supplied
-`.icon`. Use its grid to refine scale, alignment and overlap. Group parts that
-share a glass treatment. Adjust the background, tint and translucency against
-the actual silhouette. When matching an icon family, render copies of its
-existing icons and inspect which surface carries the accent color, how layers
+`.icon`. Set the preview to a supported platform and turn on the toolbar's Grid,
+or use the matching app icon template from [Apple Design Resources](https://developer.apple.com/design/resources/).
+Use its centerlines and concentric guides to size and optically center the
+visible artwork. Judge the main silhouette, the space around it and how far
+asymmetric details extend. Adjust scale and position together in Composer.
+Use the shape of the motif to judge how much room to leave around it.
+Hide the grid and check the masked result at display size for each target,
+including the rounded square on iOS, iPadOS and macOS or the circle on watchOS
+when applicable. Use a platform-specific layout if the shared composition
+loses a defining detail. See the [App icons HIG](https://developer.apple.com/design/human-interface-guidelines/app-icons/).
+
+Group parts that share a glass treatment. Adjust the background, tint and
+translucency against the actual silhouette. When matching an icon family,
+render copies of its existing icons and inspect which surface carries the accent color, how layers
 are grouped, and the fill, translucency and shadow settings. Try those values
 on the new artwork and check highlights and overlapping edges in the default
 appearance at Home Screen size. Check dark, tinted and clear appearances where
-supported, and the circular crop when Apple Watch is in scope. Inspect a
-Home Screen-sized preview for merged outlines, lost details and weak contrast.
+supported. Inspect a Home Screen-sized preview for merged outlines, lost
+details and weak contrast.
 
 Open or render the saved document with the installed Apple tools. Compare
 overlapping shapes with the source composition. A valid document can still
