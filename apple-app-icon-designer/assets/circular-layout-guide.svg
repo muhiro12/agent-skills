@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1088" height="1088" viewBox="0 0 1088 1088">
+  <title>Watch and Vision circular composition check</title>
+  <desc>Approximate guides from the circular grid in Apple's App icons HIG. Shade the area the circular mask removes.</desc>
+  <defs><clipPath id="face"><circle cx="544" cy="544" r="544"/></clipPath></defs>
+  <path fill="#1a2030" opacity=".65" fill-rule="evenodd" d="M0 0H1088V1088H0Z M1088 544a544 544 0 1 0-1088 0a544 544 0 1 0 1088 0Z"/>
+  <g clip-path="url(#face)" fill="none" stroke="#007ac0" stroke-width="2" opacity=".48">
+    <path d="M32 0V1088 M160 0V1088 M288 0V1088 M416 0V1088 M544 0V1088 M672 0V1088 M800 0V1088 M928 0V1088 M1056 0V1088"/>
+    <path d="M0 32H1088 M0 160H1088 M0 288H1088 M0 416H1088 M0 544H1088 M0 672H1088 M0 800H1088 M0 928H1088 M0 1056H1088"/>
+    <path d="M0 0L1088 1088 M0 1088L1088 0"/>
+    <circle cx="544" cy="544" r="102.4"/>
+    <circle cx="544" cy="544" r="256"/>
+    <circle cx="544" cy="544" r="409.6"/>
+    <circle cx="544" cy="544" r="543"/>
+  </g>
+</svg>

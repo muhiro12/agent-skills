@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <title>TV landscape composition and focus check</title>
+  <desc>Approximate construction lines and illustrative dashed inset from Apple's App icons HIG. Focus cropping varies with layer depth and motion.</desc>
+  <g fill="none" stroke="#007ac0" stroke-width="1.5" opacity=".48">
+    <path d="M40 0V480 M100 0V480 M160 0V480 M220 0V480 M280 0V480 M340 0V480 M400 0V480 M460 0V480 M520 0V480 M580 0V480 M640 0V480 M700 0V480 M760 0V480"/>
+    <path d="M0 60H800 M0 120H800 M0 180H800 M0 240H800 M0 300H800 M0 360H800 M0 420H800"/>
+    <path d="M0 0L800 480 M0 480L800 0"/>
+    <circle cx="400" cy="240" r="48"/>
+    <circle cx="400" cy="240" r="120"/>
+    <circle cx="400" cy="240" r="192"/>
+  </g>
+  <rect x="52" y="40" width="696" height="400" fill="none" stroke="#975000" stroke-width="2" stroke-dasharray="7 5"/>
+</svg>

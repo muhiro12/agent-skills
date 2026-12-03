@@ -67,7 +67,7 @@ design trials with the owner's chosen materials.
 ## Assemble and check
 
 Import the parts into Icon Composer or work on a copy of the supplied
-`.icon`. Review placement offline first. For iOS and iPadOS, composite the
+`.icon`. Review placement offline first. For iOS, iPadOS and macOS, composite the
 [square layout guide](assets/ios-layout-guide.svg) over a copy of the full
 square preview, matching canvas edges. Use a local SVG-capable compositor.
 For example, with ImageMagick and a 1024 px square preview:
@@ -79,15 +79,24 @@ magick preview.png path/to/ios-layout-guide.svg -compose over -composite review.
 The guide approximates centerlines, diagonals and circles from the
 [public iOS 27 template preview](https://developer.apple.com/design/resources/images/thumbnails/Thumbnail-App-Icon-Template_2x.png).
 Use them to judge optical centering, relative scale and breathing room around
-the silhouette. Keep this overlay in review images only. For another target
-or a changed grid, use the matching public template from
-[Apple Design Resources](https://developer.apple.com/design/resources/) and
-reuse a local reference for subsequent checks. Use Composer's interactive
-Grid only when the offline comparison leaves a placement question unresolved.
-Review the clean, masked result at display size for each target,
-including the rounded square on iOS, iPadOS and macOS or the circle on watchOS
-when applicable. Use a platform-specific layout if the shared composition
-loses a defining detail. See the [App icons HIG](https://developer.apple.com/design/human-interface-guidelines/app-icons/).
+the silhouette. For a new identity, also try a small circular crop and a
+landscape composition to see which defining features will survive expansion.
+Work on preview copies and preserve the project's enabled targets.
+
+| Platforms | Canvas and offline check |
+| --- | --- |
+| iOS, iPadOS, macOS | Use the shared 1024 × 1024 grid. Inspect the rounded-square result at small sizes, including Dock size for Mac. |
+| watchOS, visionOS | Fit the [circular guide](assets/circular-layout-guide.svg) to the full square canvas (1088 px for Watch, 1024 px for Vision). Check extremities against the circle and counterspaces at small size. Watch uses Composer; Vision also needs its layered depth preview when targeted. |
+| tvOS | Recompose the foreground proportionally on an 800 × 480 background and use the [landscape guide](assets/tvos-layout-guide.svg). Its dashed inset illustrates the HIG example. Actual cropping varies with focus, layer depth and motion; test parallax on a targeted TV build or in Parallax Previewer. |
+
+The circle and TV guides approximate the grid illustrations and TV safe-zone
+example in the [App icons HIG](https://developer.apple.com/design/human-interface-guidelines/app-icons/).
+Keep overlays in review images only. If the HIG changes, refresh the geometry
+from Apple's figures or the matching [production template](https://developer.apple.com/design/resources/).
+Use Composer's interactive Grid if offline checks leave placement unresolved.
+Review clean native renders for supported targets. Label prospective-platform
+geometry checks separately from native rendering or device verification.
+Keep a shared silhouette and adjust a platform's layout when a key feature clips or disappears.
 
 Group parts that share a glass treatment. Adjust the background, tint and
 translucency against the actual silhouette. When matching an icon family,
