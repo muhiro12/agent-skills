@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Approximate iOS app icon alignment guide</title>
+  <desc>Construction lines measured from Apple's public iOS 27 template preview.
+    Align the full canvas with the artwork. The circles guide optical placement.</desc>
+  <g fill="none" stroke="#007ac0" stroke-width="2" opacity=".48">
+    <path d="M128 0V1024 M256 0V1024 M384 0V1024 M512 0V1024 M640 0V1024 M768 0V1024 M896 0V1024"/>
+    <path d="M0 128H1024 M0 256H1024 M0 384H1024 M0 512H1024 M0 640H1024 M0 768H1024 M0 896H1024"/>
+    <path d="M0 0L1024 1024 M0 1024L1024 0"/>
+    <circle cx="512" cy="512" r="102.4"/>
+    <circle cx="512" cy="512" r="256"/>
+    <circle cx="512" cy="512" r="409.6"/>
+  </g>
+</svg>
