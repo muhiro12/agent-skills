@@ -41,9 +41,7 @@ Separate maintained custom skills from other installed material:
   them separately and preserve pre-existing work.
 - Git-ignored runtime/workspace skills and `.system` are outside normal custom
   maintenance. Report ownership without rewriting provider-managed content.
-- Xcode-managed skills are identified by `.xcode-skill-sync.json`; inspect only
-  sync integrity and route changes through `sync-xcode-skills` or upstream Xcode.
-- An unmarked `xcode-skill-*` directory is a reserved-prefix conflict.
+- Installed plugins are owned by the runtime and are outside this skill audit.
 - Exclude this auditor from its own script targets unless explicitly selected.
 
 Do not scan private `records/`, `archives/`, sample caches, or generated build
@@ -147,6 +145,4 @@ authorized, following `skill-creator`; do not test wording alone.
 
 Report the important decisions, applied changes, deliberately retained roles,
 and completed versus missing evidence. Put detailed inventory in a reviewable
-local artifact when it would overwhelm the answer. Report Xcode sync integrity
-separately: managed count, marker/catalog errors, and prefix conflicts. Never
-claim current upstream synchronization from local marker consistency alone.
+local artifact when it would overwhelm the answer.

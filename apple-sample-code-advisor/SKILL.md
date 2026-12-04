@@ -13,9 +13,9 @@ Use a directly relevant sample early when it resolves a concrete implementation 
 
 Sample code is still sample code, not a specification. Prefer HIG for user-interface requirements, Swift.org and Swift documentation for language/API/concurrency requirements, and Apple framework documentation for API contracts. Use samples to understand how Apple composes those pieces in a working project.
 
-## Xcode Skill Catalog
+## Xcode guidance
 
-When `sync-xcode-skills/state/catalog.md` exists under the active Codex skills root, scan it for task-relevant Xcode-provided `xcode-skill-*` guidance before applying this skill's local sample-code heuristics. Do not hardcode individual Xcode-provided skill names. If the catalog is missing or no listed skill matches, continue with this skill normally.
+Prefer task-relevant Apple-provided `xcode-integration:` plugin skills from the active skill inventory before applying local sample-code heuristics. Do not hardcode individual skill names. If no skill matches, continue normally.
 
 ## Cache operations
 

@@ -15,15 +15,20 @@ Codex settings and global instructions remain in `~/.codex/config.toml` and
 `~/.codex/AGENTS.md`. Bundled system skills and plugin caches are owned by Codex
 and should remain in their provider-managed locations.
 
-Keep externally authored skills in `external/`, which is ignored as a whole:
+Install or refresh Apple’s official Xcode guidance from this checkout with
+`python3 sync-xcode-plugin/scripts/sync_xcode_plugin.py`. The helper selects
+the newest installed Xcode and installs its package through the Codex CLI.
+See the [sync workflow](sync-xcode-plugin/SKILL.md) for source selection and recovery.
 
-- `external/xcode/`: generated installations managed only by `sync-xcode-skills`.
+Keep externally authored standalone skills in `external/`, which is ignored
+as a whole:
+
 - `external/<repository>/`: upstream repositories or downloaded bundles,
   preserving their files, relative layout, and licenses. Clone or extract each
   repository directly here; no installation-method grouping is needed.
 
 The name `external` describes the content's origin. The ignore rule controls
-publication independently. Reserve `external/xcode/` for generated installations.
+publication independently.
 
 Codex discovers nested skill folders here; per-skill discovery links and local
 exclude entries are unnecessary. Use the visible directory name `external`;
@@ -45,9 +50,8 @@ python3 scripts/migrate_skill_data.py --only external-skills --external-source /
 ```
 
 Add `--apply` to move the previewed installations. The migration preserves
-upstream bundles, removes their matching old top-level discovery links, and
-regenerates the Xcode catalog with the new installation paths. Existing bundles
-under the legacy `external/manual/` container are moved directly under
+upstream bundles and removes their matching old top-level discovery links.
+Existing bundles under the legacy `external/manual/` container are moved directly under
 `external/`, and the empty container is removed. The migration refuses
 conflicting destinations and rolls back a failed move. Remove obsolete local
 exclude entries for the removed links after confirming discovery at the new
@@ -75,8 +79,8 @@ English, action-focused, and usable from a fresh clone.
   data. They are not inputs to definition maintenance. Consult or maintain
   records through their owning workflow; migration and external distribution
   require their own explicit scope. Never copy private context into tracked files.
-- Preserve external bundles and licenses. Do not edit generated Xcode skills or
-  catalog state directly; update the owning synchronization workflow instead.
+- Preserve external bundles and licenses. Refresh Apple guidance from the
+  original Xcode package through the plugin installer.
 - Local data layout changes belong in `scripts/migrate_skill_data.py`, with
   dry-run defaults, idempotence, and conflict preservation.
 - Keep long procedures in their owning skills. Describe Xcode verification by
@@ -118,7 +122,7 @@ English, action-focused, and usable from a fresh clone.
 - `swift-code-guardian`: Audits and repairs Swift code against official Swift guidance, API design conventions, and concurrency safety expectations.
 - `swiftdata-dev`: Implements and troubleshoots SwiftData using Apple guidance, scoped incident reports, and persistence verification.
 - `swiftdata-schema-auditor`: Reviews SwiftData schema definitions and explains entities, relationships, persistence, and migration risk.
-- `sync-xcode-skills`: Refreshes skills from the newest installed Xcode and preserves skills from a newer source unless a downgrade is requested.
+- `sync-xcode-plugin`: Refreshes the official Xcode integration plugin from the newest installed Xcode and preserves a newer source unless a downgrade is requested.
 - `track-developer-principles`: Consults and automatically maintains weighted developer judgment expressed by the user; private records stay outside this repository history.
 - `track-personal-principles`: Consults and automatically maintains weighted personal judgment expressed by the user, without inferring personality or copying raw conversations.
 - `verify-contract-maintainer`: Creates, audits, and maintains minimal verification contracts, with Apple bootstrap guidance and compatible existing-entrypoint maintenance.
@@ -194,6 +198,34 @@ and shell tests, and checks both staged and unstaged diffs for whitespace errors
 Tracked `external/` content is rejected. Ignored external skills, runtime skills,
 private records, archives, and caches are not traversed.
 
+## One-time migration: Xcode plugin
+
+1. If this checkout previously used `sync-xcode-skills`, locate its
+   `.xcode-skill-sync.json` markers in the user skill roots, including
+   nested `external/` directories, earlier top-level copies, and any custom
+   installation directories. Inspect the generated catalogs in
+   `sync-xcode-skills/state/` or your custom state directory. Keep this untracked state out of commits during migration.
+2. Run the [installation command](#local-installation). Compare the reported
+   Xcode version, bundle build and product build with the old markers. Keep
+   newer guidance, or guidance of uncertain provenance, until its source is
+   resolved. Check each marker’s `original_name` against the skills available
+   under `xcode-integration:` in a new Codex session. Review any missing
+   skill before retiring its copy.
+3. Move verified generated copies into a fresh private backup outside all skill
+   discovery roots, preserving their relative locations. Check that each copy
+   and marker are real directories and files, `managed_by` is
+   `sync-xcode-skills`, and `installed_name` matches the directory name.
+   A prefix such as `xcode-skill-` alone does not establish ownership.
+   Preserve unmarked or modified skills and unrelated bundles. Inspect discovery
+   links separately and retire only links pointing to the backed-up copies.
+   Move the verified old catalog files into the backup as well.
+4. Update local instructions, automation and references that still invoke the
+   retired helper, use the old prefix, or require its generated directory.
+   Remove only matching obsolete local ignore entries. Open a new Codex session
+   and confirm that the Apple skills appear once under the plugin name. If the
+   replacement is incomplete, restore the affected copies to their original
+   locations from the backup.
+
 ## Intentionally Untracked
 
 - `.system/`, `codex-primary-runtime/`, and `ci_scripts/` are not part of this repository because they are system/runtime/local-workflow managed rather than portable custom skill content.
@@ -202,5 +234,5 @@ private records, archives, and caches are not traversed.
 - `context-capture/archives/` is kept out of git because it holds private or work-local evidence captures.
 - `apple-sample-code-advisor/cache/` is kept out of git because cached Apple sample projects are disposable local evidence.
 - `organize-photos-for-line-sharing/work/` is kept out of git because inventories, media exports, contact sheets, and run reports are private task artifacts.
-- `external/` contains externally authored skill bundles and generated installations; individual installation names and contents remain local.
-- `external/xcode/` and `sync-xcode-skills/state/` are generated locally by `sync-xcode-skills`; never edit or commit them directly.
+- `external/` contains externally authored standalone skill bundles; individual installation names and contents remain local.
+- The Apple plugin source, installation cache, and provenance are local generated artifacts outside the skill repository; never commit them.

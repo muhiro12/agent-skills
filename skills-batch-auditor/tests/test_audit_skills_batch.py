@@ -536,47 +536,6 @@ description: >-
         self.assertEqual(item["visibility"], "internal")
         self.assertNotIn("missing_openai_yaml", item["issue_codes"])
 
-    def test_xcode_managed_external_is_excluded_from_custom_drift_report(self) -> None:
-        payload = self._run_json("without_ci", "xcode_classification")
-
-        drift_names = {item["name"] for item in payload["drift_report"]}
-        self.assertIn("internal-fixture-regular-custom-skill", drift_names)
-        self.assertNotIn("xcode-skill-managed-fixture", drift_names)
-        self.assertNotIn("internal-fixture-system-skill", drift_names)
-
-        sync_report = payload["xcode_sync_report"]
-        self.assertEqual(sync_report["managed_external_count"], 1)
-        self.assertEqual(sync_report["unmanaged_xcode_prefix_count"], 1)
-        self.assertEqual(sync_report["managed_external"][0]["name"], "xcode-skill-managed-fixture")
-        self.assertEqual(sync_report["managed_external"][0]["status"], "aligned")
-        self.assertEqual(sync_report["managed_external"][0]["issues"], [])
-
-    def test_unmanaged_xcode_prefix_is_reported_as_risky(self) -> None:
-        payload = self._run_json("without_ci", "xcode_classification")
-
-        item = self._find_report_item(payload, "xcode-skill-unmanaged-collision")
-        self.assertEqual(item["classification"], "unmanaged-xcode-prefix")
-        self.assertEqual(item["status"], "risky")
-        self.assertIn("unmanaged_xcode_prefix", item["issue_codes"])
-        self.assertEqual(item["maintenance_issue_codes"], [])
-        self.assertIn("unmanaged_xcode_prefix", item["refresh_issue_codes"])
-
-    def test_named_xcode_managed_external_stays_sync_only(self) -> None:
-        payload = self._run_json(
-            "without_ci",
-            "xcode_classification",
-            "--skill",
-            "xcode-skill-managed-fixture",
-        )
-
-        self.assertEqual(payload["drift_report"], [])
-        self.assertEqual(payload["xcode_sync_report"]["status"], "aligned")
-        self.assertEqual(payload["xcode_sync_report"]["managed_external_count"], 1)
-        self.assertEqual(
-            payload["xcode_sync_report"]["managed_external"][0]["name"],
-            "xcode-skill-managed-fixture",
-        )
-
     def test_prioritization_output_includes_scores_classification_and_actions(self) -> None:
         payload = self._run_json("without_ci", "prioritization")
 

@@ -7,8 +7,8 @@ description: "Inspect SwiftData entities, stored properties, relationships, and 
 
 Inspect SwiftData model code read-only. Use the requested repository and scope;
 implementation or runtime persistence debugging belongs to `swiftdata-dev`.
-Prefer matching guidance from the active skill inventory; use the generated
-Xcode catalog only for unresolved discovery and reuse current prior selections.
+Use matching `xcode-integration:` guidance from the active skill inventory
+and reuse selections already made for the task.
 
 ## Inventory or Explain
 

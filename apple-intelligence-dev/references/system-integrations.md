@@ -53,7 +53,7 @@ restore their source wording. See the source-omission
 ## Siri, App Intents, and app search
 
 Use the relevant [App Intents](https://developer.apple.com/documentation/appintents)
-contracts and current Xcode-exported guidance when available. A Foundation Models
+contracts and current Xcode plugin guidance when available. A Foundation Models
 `Tool` does not automatically become a Siri action; a new system integration has
 its own availability, entity, and lifecycle requirements.
 

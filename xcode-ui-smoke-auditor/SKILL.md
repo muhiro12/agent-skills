@@ -35,8 +35,8 @@ unconfirmed landscape capture or an iPhone image as evidence for another target.
 
 ## Execute Through Current Capabilities
 
-Read matching Xcode-generated device guidance from the active skill inventory or
-`sync-xcode-skills/state/catalog.md`. Resolve current action schemas instead of
+Read matching Apple-provided `xcode-integration:` device guidance from the
+active skill inventory. Resolve current action schemas instead of
 assuming namespace names, parameter keys, or platform support.
 
 1. Match the workspace to the repository. Discover and record the original scheme,

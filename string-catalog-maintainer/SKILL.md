@@ -26,9 +26,8 @@ displayed result. Honor documented locale exceptions for the affected surface.
 
 Find catalogs with `rg --files <repo> | rg '\.xcstrings$'`. Derive required
 locales from target behavior, explicit policy, or the script's sibling-catalog
-inference. Prefer relevant Xcode guidance already selected from the active skill
-inventory. Consult the generated Xcode catalog only if discovery remains
-unresolved; do not repeat a current lookup through each specialist.
+inference. Use relevant `xcode-integration:` guidance from the active skill inventory
+and reuse selections already made for the task.
 
 Run the repository's catalog auditor when available, otherwise:
 

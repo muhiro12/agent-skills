@@ -223,9 +223,6 @@ OPENAI_INTERFACE_FIELDS = (
 )
 DEFAULT_VISIBILITY = "public"
 VALID_VISIBILITIES = {"public", "internal"}
-XCODE_SKILL_PREFIX = "xcode-skill-"
-XCODE_SKILL_MARKER = ".xcode-skill-sync.json"
-XCODE_SYNC_MANAGER = "sync-xcode-skills"
 
 INSTRUCTION_MAINTENANCE_FIX_CODES = {
     "ci_entrypoint_not_aligned",
@@ -790,11 +787,6 @@ def is_gitignored_path(path: Path, skills_root: Path) -> bool:
 def classify_skill_directory(skill_directory: Path, skills_root: Path) -> str:
     if ".system" in skill_directory.parts:
         return "system"
-    marker_path = skill_directory / XCODE_SKILL_MARKER
-    if not marker_path.is_symlink() and marker_path.is_file():
-        return "managed-external"
-    if skill_directory.name.startswith(XCODE_SKILL_PREFIX):
-        return "unmanaged-xcode-prefix"
     if is_gitignored_path(skill_directory, skills_root):
         return "workspace-local"
     return "custom"
@@ -1764,9 +1756,6 @@ def build_audit_evidence(skill: SkillRecord) -> dict[str, Any]:
 
 
 def analyze_skill(skill: SkillRecord, ground_truth: dict[str, Any]) -> dict[str, Any]:
-    if skill.classification == "unmanaged-xcode-prefix":
-        return analyze_unmanaged_xcode_prefix_skill(skill)
-
     issues: list[Issue] = []
     interface_fields: dict[str, str] = {}
 
@@ -1999,39 +1988,6 @@ def analyze_skill(skill: SkillRecord, ground_truth: dict[str, Any]) -> dict[str,
     }
 
 
-def analyze_unmanaged_xcode_prefix_skill(skill: SkillRecord) -> dict[str, Any]:
-    issue_codes = ["unmanaged_xcode_prefix"]
-    scores = {
-        "reuse value": 1,
-        "clarity of invocation": 1,
-        "safety": 1,
-        "maintenance burden": 4,
-    }
-
-    return {
-        "name": skill.name,
-        "intent": first_sentence(skill.description),
-        "status": "risky",
-        "status_label": STATUS_LABELS["risky"],
-        "issues": [
-            "`xcode-skill-*` は Xcode 由来 Skill 用の予約 prefix ですが、同期管理メタデータがありません。"
-        ],
-        "recommended_fix": [
-            "`sync-xcode-skills` 管理下に入れるか、Xcode 由来ではないなら別名へ変更してください。"
-        ],
-        "issue_codes": issue_codes,
-        "maintenance_issue_codes": [],
-        "refresh_issue_codes": issue_codes,
-        "scores": scores,
-        "portfolio_classification": "retire candidate",
-        "directory": str(skill.directory),
-        "is_system": skill.is_system,
-        "classification": skill.classification,
-        "visibility": skill.visibility,
-        "audit_evidence": build_audit_evidence(skill),
-    }
-
-
 def build_workspace_local_report(records: list[SkillRecord]) -> dict[str, Any]:
     workspace_local_records = [
         record for record in records if record.classification == "workspace-local"
@@ -2048,226 +2004,6 @@ def build_workspace_local_report(records: list[SkillRecord]) -> dict[str, Any]:
             }
             for record in workspace_local_records
         ],
-    }
-
-
-def load_xcode_skill_catalog(skills_root: Path) -> dict[str, Any]:
-    state_dir = skills_root / XCODE_SYNC_MANAGER / "state"
-    catalog_json_path = state_dir / "catalog.json"
-    catalog_md_path = state_dir / "catalog.md"
-
-    if state_dir.is_symlink() or catalog_json_path.is_symlink() or catalog_md_path.is_symlink():
-        return {
-            "status": "risky",
-            "source": str(state_dir),
-            "installed_names": [],
-            "entries": {},
-            "issues": [
-                {
-                    "code": "xcode_catalog_symlink",
-                    "summary_ja": "Xcode Skill catalog state にシンボリックリンクが含まれています。",
-                    "fix_ja": "リンクを手動確認し、通常ファイルとして `sync-xcode-skills` から再生成してください。",
-                }
-            ],
-        }
-
-    if catalog_json_path.exists():
-        try:
-            catalog = json.loads(catalog_json_path.read_text(encoding="utf-8"))
-            if not isinstance(catalog, dict) or not isinstance(catalog.get("skills"), list):
-                raise ValueError("catalog root must be an object with a skills list")
-        except (OSError, json.JSONDecodeError, ValueError) as error:
-            return {
-                "status": "risky",
-                "source": str(catalog_json_path),
-                "installed_names": [],
-                "entries": {},
-                "issues": [
-                    {
-                        "code": "xcode_catalog_json_unreadable",
-                        "summary_ja": f"`{catalog_json_path}` を JSON として読めません: {error}",
-                        "fix_ja": "`sync-xcode-skills` を再実行して catalog state を再生成してください。",
-                    }
-                ],
-            }
-
-        entries = {
-            str(entry.get("installed_name", "")): entry
-            for entry in catalog.get("skills", [])
-            if isinstance(entry, dict) and entry.get("installed_name")
-        }
-        return {
-            "status": "aligned",
-            "source": str(catalog_json_path),
-            "installed_names": sorted(entries),
-            "entries": entries,
-            "issues": [],
-        }
-
-    if catalog_md_path.exists():
-        catalog_text = catalog_md_path.read_text(encoding="utf-8", errors="replace")
-        installed_names = sorted(set(re.findall(r"`(xcode-skill-[^`]+)`", catalog_text)))
-        return {
-            "status": "drift",
-            "source": str(catalog_md_path),
-            "installed_names": installed_names,
-            "entries": {name: {"installed_name": name} for name in installed_names},
-            "issues": [
-                {
-                    "code": "xcode_catalog_json_missing",
-                    "summary_ja": "`catalog.json` がないため `catalog.md` から同期状態を推定しています。",
-                    "fix_ja": "`sync-xcode-skills` を再実行して catalog state を再生成してください。",
-                }
-            ],
-        }
-
-    return {
-        "status": "risky",
-        "source": "",
-        "installed_names": [],
-        "entries": {},
-        "issues": [
-            {
-                "code": "xcode_catalog_missing",
-                "summary_ja": "`sync-xcode-skills/state/catalog.json` または `catalog.md` が見つかりません。",
-                "fix_ja": "`sync-xcode-skills` を実行して Xcode Skill catalog を生成してください。",
-            }
-        ],
-    }
-
-
-def analyze_xcode_sync_integrity(
-    skills_root: Path,
-    records: list[SkillRecord],
-    *,
-    check_catalog_missing_directories: bool,
-) -> dict[str, Any]:
-    managed_records = [record for record in records if record.classification == "managed-external"]
-    unmanaged_prefix_records = [
-        record for record in records if record.classification == "unmanaged-xcode-prefix"
-    ]
-    catalog = load_xcode_skill_catalog(skills_root)
-    catalog_entries: dict[str, dict[str, Any]] = catalog["entries"]
-    actual_managed_names = {record.directory.name for record in managed_records}
-    issues: list[dict[str, str]] = list(catalog["issues"])
-    managed_external: list[dict[str, Any]] = []
-
-    for record in managed_records:
-        marker_path = record.directory / XCODE_SKILL_MARKER
-        marker_issues: list[dict[str, str]] = []
-        marker: dict[str, Any] = {}
-
-        try:
-            marker = json.loads(marker_path.read_text(encoding="utf-8"))
-        except OSError as error:
-            marker_issues.append(
-                {
-                    "code": "xcode_marker_unreadable",
-                    "summary_ja": f"`{marker_path}` を読めません: {error}",
-                    "fix_ja": "`sync-xcode-skills` を再実行するか marker の読み取り権限を確認してください。",
-                }
-            )
-        except json.JSONDecodeError as error:
-            marker_issues.append(
-                {
-                    "code": "xcode_marker_invalid_json",
-                    "summary_ja": f"`{marker_path}` を JSON として読めません: {error}",
-                    "fix_ja": "`sync-xcode-skills` を再実行して marker を再生成してください。",
-                }
-            )
-
-        if marker:
-            if marker.get("managed_by") != XCODE_SYNC_MANAGER:
-                marker_issues.append(
-                    {
-                        "code": "xcode_marker_wrong_manager",
-                        "summary_ja": "`managed_by` が `sync-xcode-skills` ではありません。",
-                        "fix_ja": "`sync-xcode-skills` 管理下かどうかを確認してください。",
-                    }
-                )
-            if marker.get("installed_name") != record.directory.name:
-                marker_issues.append(
-                    {
-                        "code": "xcode_marker_installed_name_mismatch",
-                        "summary_ja": "`installed_name` が実ディレクトリ名と一致していません。",
-                        "fix_ja": "`sync-xcode-skills` を再実行して marker とディレクトリを揃えてください。",
-                    }
-                )
-            if not marker.get("original_name"):
-                marker_issues.append(
-                    {
-                        "code": "xcode_marker_missing_original_name",
-                        "summary_ja": "`original_name` が marker にありません。",
-                        "fix_ja": "`sync-xcode-skills` を再実行して marker を再生成してください。",
-                    }
-                )
-
-        catalog_entry = catalog_entries.get(record.directory.name)
-        if catalog_entry is None:
-            marker_issues.append(
-                {
-                    "code": "xcode_managed_skill_missing_from_catalog",
-                    "summary_ja": "managed external Skill が catalog state にありません。",
-                    "fix_ja": "`sync-xcode-skills` を再実行して catalog と実ディレクトリを同期してください。",
-                }
-            )
-        else:
-            catalog_path = catalog_entry.get("path")
-            if catalog_path and Path(str(catalog_path)).resolve() != record.directory.resolve():
-                marker_issues.append(
-                    {
-                        "code": "xcode_catalog_path_mismatch",
-                        "summary_ja": "catalog state の `path` が実ディレクトリと一致していません。",
-                        "fix_ja": "`sync-xcode-skills` を再実行して catalog path を更新してください。",
-                    }
-                )
-            marker_original_name = marker.get("original_name")
-            catalog_original_name = catalog_entry.get("original_name")
-            if marker_original_name and catalog_original_name and marker_original_name != catalog_original_name:
-                marker_issues.append(
-                    {
-                        "code": "xcode_original_name_mismatch",
-                        "summary_ja": "marker と catalog state の `original_name` が一致していません。",
-                        "fix_ja": "`sync-xcode-skills` を再実行して Xcode 由来 Skill を再同期してください。",
-                    }
-                )
-
-        managed_external.append(
-            {
-                "name": record.name,
-                "directory": str(record.directory),
-                "status": "aligned" if not marker_issues else "drift",
-                "marker_path": str(marker_path),
-                "catalog_source": catalog["source"],
-                "issues": marker_issues,
-            }
-        )
-        issues.extend(marker_issues)
-
-    if check_catalog_missing_directories:
-        for catalog_name in sorted(set(catalog_entries) - actual_managed_names):
-            issues.append(
-                {
-                    "code": "xcode_catalog_skill_missing_directory",
-                    "summary_ja": f"catalog state の `{catalog_name}` に対応する実ディレクトリがありません。",
-                    "fix_ja": "`sync-xcode-skills` を再実行して catalog と実ディレクトリを同期してください。",
-                }
-            )
-
-    status = "aligned"
-    if any(issue["code"].endswith("missing") or "unreadable" in issue["code"] for issue in issues):
-        status = "risky"
-    elif issues:
-        status = "drift"
-
-    return {
-        "status": status,
-        "catalog_source": catalog["source"],
-        "managed_external_count": len(managed_records),
-        "unmanaged_xcode_prefix_count": len(unmanaged_prefix_records),
-        "managed_external": managed_external,
-        "catalog_installed_names": catalog["installed_names"],
-        "issues": issues,
     }
 
 
@@ -2566,7 +2302,6 @@ def build_result(
     bundle_mode: str,
     mode: str,
     applied_fixes: list[dict[str, Any]] | None = None,
-    xcode_sync_report: dict[str, Any] | None = None,
     workspace_local_report: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     applied_maintenance_fixes = applied_fixes or []
@@ -2602,14 +2337,6 @@ def build_result(
             "status": "informational",
             "count": 0,
             "skills": [],
-        },
-        "xcode_sync_report": xcode_sync_report
-        or {
-            "status": "aligned",
-            "managed_external_count": 0,
-            "unmanaged_xcode_prefix_count": 0,
-            "managed_external": [],
-            "issues": [],
         },
         "batch_decisions": batch_decisions,
         "mode_result": {
@@ -2698,7 +2425,6 @@ def format_markdown(result: dict[str, Any]) -> str:
 
     maintenance_application = result["maintenance_application"]
     mode_result = result["mode_result"]
-    xcode_sync_report = result["xcode_sync_report"]
     workspace_local_report = result["workspace_local_report"]
     audit_assurance = result["audit_assurance"]
     decisions = result["batch_decisions"]
@@ -2714,16 +2440,6 @@ def format_markdown(result: dict[str, Any]) -> str:
             f"  - {workspace_local_skill['name']}: Git 管理外の runtime/workspace 所有として"
             "通常の drift 判定から除外"
         )
-    lines.append(f"- Xcode同期の静的状態: {xcode_sync_report['status']}")
-    lines.append(f"- managed external: {xcode_sync_report['managed_external_count']}件")
-    lines.append(
-        f"- unmanaged xcode prefix: {xcode_sync_report['unmanaged_xcode_prefix_count']}件"
-    )
-    if xcode_sync_report.get("issues"):
-        lines.append("- Xcode同期整合性の課題:")
-        for issue in xcode_sync_report["issues"]:
-            lines.append(f"  - {issue['summary_ja']}")
-
     applied_fixes = maintenance_application["applied_fixes"]
     if mode == "maintenance":
         if not applied_fixes:
@@ -2913,16 +2629,11 @@ def main() -> int:
         except Exception:
             ground_truth = base_ground_truth
 
-    xcode_sync_report = analyze_xcode_sync_integrity(
-        skills_root,
-        records,
-        check_catalog_missing_directories=not requested_skill_names,
-    )
     workspace_local_report = build_workspace_local_report(records)
     audit_records = [
         record
         for record in records
-        if record.classification not in {"managed-external", "workspace-local"}
+        if record.classification != "workspace-local"
     ]
     skill_records = {record.name: record for record in audit_records}
     analyses = [analyze_skill(record, ground_truth) for record in audit_records]
@@ -2959,16 +2670,11 @@ def main() -> int:
                     )
                 except Exception:
                     ground_truth = base_ground_truth
-            xcode_sync_report = analyze_xcode_sync_integrity(
-                skills_root,
-                records,
-                check_catalog_missing_directories=not requested_skill_names,
-            )
             workspace_local_report = build_workspace_local_report(records)
             audit_records = [
                 record
                 for record in records
-                if record.classification not in {"managed-external", "workspace-local"}
+                if record.classification != "workspace-local"
             ]
             skill_records = {record.name: record for record in audit_records}
             analyses = [analyze_skill(record, ground_truth) for record in audit_records]
@@ -2981,7 +2687,6 @@ def main() -> int:
         bundle_mode=arguments.bundle_mode,
         mode=arguments.mode,
         applied_fixes=applied_fixes,
-        xcode_sync_report=xcode_sync_report,
         workspace_local_report=workspace_local_report,
     )
 

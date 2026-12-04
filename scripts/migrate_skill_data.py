@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import copy
 import filecmp
-import importlib.util
 import json
 import os
 import re
@@ -640,19 +639,6 @@ def migrate_skill_owned_data_directories(
         migrate_apple_cache(skills_root, home, apply=apply, stats=stats)
 
 
-def load_xcode_sync():
-    module_name = "migration_xcode_sync"
-    if module_name not in sys.modules:
-        path = Path(__file__).resolve().parents[1] / "sync-xcode-skills/scripts/sync_xcode_skills.py"
-        spec = importlib.util.spec_from_file_location(module_name, path)
-        if spec is None or spec.loader is None:
-            raise ValueError("cannot load Xcode synchronization helpers")
-        module = importlib.util.module_from_spec(spec)
-        sys.modules[module_name] = module
-        spec.loader.exec_module(module)
-    return sys.modules[module_name]
-
-
 def validate_external_tree(source: Path) -> None:
     if source.is_symlink() or not source.is_dir():
         raise ValueError(f"expected a real source directory: {source}")
@@ -670,43 +656,11 @@ def migrate_external_skills(
     groups: set[str],
     stats: MigrationStats,
     external_sources: list[Path],
-    *,
-    move_legacy_xcode: bool = True,
 ) -> None:
-    sync = load_xcode_sync()
     external_root = skills_root / "external"
-    xcode_root = external_root / "xcode"
-    state_root = skills_root / "sync-xcode-skills/state"
     moves: list[tuple[Path, Path]] = []
     links: list[tuple[Path, str]] = []
-    catalog = None
     try:
-        legacy_xcode = sorted(skills_root.glob("xcode-skill-*")) if move_legacy_xcode else []
-        for source in legacy_xcode:
-            if not sync.is_managed_skill(source):
-                raise ValueError(f"unmanaged reserved Xcode path: {source}")
-            moves.append((source, xcode_root / source.name))
-
-        if legacy_xcode:
-            if has_symbolic_link_component(state_root, skills_root):
-                raise ValueError(f"symbolic link in catalog path: {state_root}")
-            catalog = load_json_object(state_root / "catalog.json")
-            expected_names = {source.name for source in legacy_xcode}
-            entries = catalog.get("skills")
-            if (
-                catalog.get("managed_by") != sync.MANAGED_BY
-                or Path(catalog.get("skills_root", "")).resolve() != skills_root
-                or not isinstance(entries, list)
-                or len(entries) != len(expected_names)
-                or not all(isinstance(entry, dict) for entry in entries)
-                or {entry.get("installed_name") for entry in entries} != expected_names
-            ):
-                raise ValueError("legacy Xcode catalog does not match the installed set")
-            for entry in entries:
-                if Path(entry["path"]) != skills_root / entry["installed_name"]:
-                    raise ValueError("legacy Xcode catalog has an unexpected installation path")
-                entry["path"] = str(xcode_root / entry["installed_name"])
-
         for supplied_source in external_sources:
             source = supplied_source.expanduser().absolute()
             if source.is_symlink():
@@ -716,7 +670,7 @@ def migrate_external_skills(
                 print(f"missing  {source}")
                 continue
             source = source.resolve()
-            if source.name.casefold() in {"xcode", "manual"}:
+            if source.name.casefold() == "manual":
                 raise ValueError(f"source name conflicts with a reserved external directory: {source.name}")
             target = external_root / source.name
             moves.append((source, target))
@@ -775,18 +729,6 @@ def migrate_external_skills(
                 raise ValueError(f"discovery link changed before removal: {link}")
             link.unlink()
             removed_links.append((link, target))
-        if catalog is not None:
-            sync.write_catalog(
-                state_root,
-                developer_dir=Path(catalog["selected_developer_dir"]) if catalog.get("selected_developer_dir") else None,
-                export_dir=Path(catalog["export_dir"]),
-                skills_root=xcode_root,
-                name_prefix=catalog["name_prefix"],
-                xcode_version=catalog["xcode_version"],
-                installed=catalog["skills"],
-                skipped=catalog.get("skipped", []),
-                pruned=catalog.get("pruned", []),
-            )
     except BaseException as error:
         rollback_errors: list[str] = []
         for source, target in reversed(moved):
@@ -841,7 +783,6 @@ def flatten_external_repositories(
     conflicts_before = stats.conflicts
     migrate_external_skills(
         skills_root, home, apply, groups, stats, sorted(legacy_root.iterdir()),
-        move_legacy_xcode=False,
     )
     if apply and stats.conflicts == conflicts_before:
         try:

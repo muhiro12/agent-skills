@@ -29,7 +29,7 @@ This is discovered-source coverage, not proof that all app states exist as previ
 
 ## Capture
 
-Read relevant generated Xcode guidance when available. Resolve workspace, scheme,
+Use matching `xcode-integration:` guidance when available. Resolve workspace, scheme,
 destination, and Preview rendering actions from the active tool inventory and
 schemas, including how the current renderer identifies a definition or variant.
 

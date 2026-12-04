@@ -21,10 +21,9 @@ app does not justify adopting that app's layers, editing model, domain types,
 backup format, or synchronization strategy.
 
 For version-sensitive choices, confirm the selected Xcode/SDK and deployment
-targets. If `sync-xcode-skills/state/catalog.md` exists under the active skills
-root, consult it for matching Xcode-provided guidance. Otherwise use current
-Apple documentation directly. No sibling skill, app checkout, or custom
-package is required. Use [sources.md](references/sources.md) for official
+targets. Consult matching Apple-provided `xcode-integration:` plugin guidance
+from the active skill inventory or use current Apple documentation. No sibling
+skill, app checkout, or custom package is required. Use [sources.md](references/sources.md) for official
 entrypoints, availability landmarks, and provenance.
 
 ## Read the relevant reference

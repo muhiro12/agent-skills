@@ -63,8 +63,7 @@ Use `--apply` only for an authorized change after reviewing the dry run. Preserv
 unmanaged destinations, account-synced skill folders, unrelated overrides,
 permissions, and hooks. Keep generated state generated. For an authorized source
 relocation, use the helper's explicit previous-source option and conflict checks.
-Serialize reconciliation with shared skill/record edits. Reuse the existing Xcode
-skill sync; do not create another export pipeline for Claude.
+Serialize reconciliation with shared skill/record edits. Use the Xcode guidance available to each host.
 
 A shared-skill clone alone does not restore this adapter. Preserve the external
 setup directory and the relevant Claude-owned import/SessionStart settings in a

@@ -16,8 +16,8 @@ or visual evidence. Read the relevant portions of
 [references/rubric.md](references/rubric.md); a focused change does not require
 reviewing every rubric category. For an explicit broad audit, use the full rubric.
 
-Prefer matching Xcode-provided guidance from the active skill inventory or its
-generated catalog when available. Reuse task-relevant guidance already read.
+Prefer matching `xcode-integration:` guidance from the active skill inventory.
+Reuse guidance already read for the task.
 Use [references/source-map.md](references/source-map.md) to find official pages
 and their Markdown retrieval path when a specific rule or version-sensitive
 behavior needs verification. Do not

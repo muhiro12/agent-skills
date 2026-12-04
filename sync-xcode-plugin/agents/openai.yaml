@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sync Xcode Plugin"
+  short_description: "Refresh Apple's official Xcode integration plugin"
+  default_prompt: "Use $sync-xcode-plugin to refresh the official Xcode integration plugin from the newest installed Xcode and preserve any newer verified source."

@@ -14,9 +14,6 @@ mh-issue-workflow/records/
 apple-sample-code-advisor/cache/
 organize-photos-for-line-sharing/work/
 
-# Generated synchronization state
-/sync-xcode-skills/state/
-
 # Legacy private local data paths
 track-developer-principles/references/current-principles.md
 track-developer-principles/references/evolution-log.md

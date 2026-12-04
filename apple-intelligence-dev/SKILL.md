@@ -24,7 +24,7 @@ persistence technology, or Operations layer. Follow the app's requirements for
 these choices; adapt a workaround only when its failure conditions apply.
 
 Check the selected Xcode, target OS, model, and runtime. Prefer matching current
-Xcode-exported guidance when available, then public documentation and SDK
+Xcode plugin guidance when available, then public documentation and SDK
 signatures. No sibling skill or particular tool server is required.
 
 ## Read the relevant reference

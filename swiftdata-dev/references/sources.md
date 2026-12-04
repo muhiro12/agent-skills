@@ -43,7 +43,7 @@ Follow sample links from those official pages when implementation wiring needs
 clarification. Check the downloaded project's SDK, schema, and error handling
 before applying it. Presentation snippets can be abbreviated or contain errors;
 compile against the actual SDK instead of treating a transcript as a signature.
-Public documentation or locally exported Xcode guidance may be newer than this
+Public documentation or installed Xcode plugin guidance may be newer than this
 skill; inspect the relevant source rather than extrapolating an API.
 
 Custom stores and a wholesale Core Data migration need their own scoped design.

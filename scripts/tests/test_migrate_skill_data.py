@@ -428,22 +428,6 @@ class ExternalSkillMigrationTests(unittest.TestCase):
         (self.source / "LICENSE").write_text("Upstream license.\n")
         self.link = self.root / "example-link"
         self.link.symlink_to(self.source_skill.parent, target_is_directory=True)
-        self.legacy = self.root / "xcode-skill-alpha"
-        self.legacy.mkdir()
-        (self.legacy / "SKILL.md").write_text("---\nname: xcode-skill-alpha\ndescription: Example.\n---\n")
-        self.sync = MODULE.load_xcode_sync()
-        self.sync.write_marker(self.legacy, "alpha", self.legacy.name, xcode_version="Xcode Test")
-        self.state = self.root / "sync-xcode-skills/state"
-        self.sync.write_catalog(
-            self.state, developer_dir=None, export_dir=self.base / "export",
-            skills_root=self.root, name_prefix="xcode-skill-", xcode_version="Xcode Test",
-            installed=[{
-                "installed_name": self.legacy.name, "original_name": "alpha",
-                "path": str(self.legacy), "source_path": str(self.base / "export/alpha"),
-                "description": "Example.",
-            }], skipped=[], pruned=[],
-        )
-
     def migrate(self, *, apply: bool) -> object:
         stats = MODULE.MigrationStats()
         with contextlib.redirect_stdout(io.StringIO()):
@@ -454,32 +438,22 @@ class ExternalSkillMigrationTests(unittest.TestCase):
 
     def test_dry_run_does_not_move_or_create_any_destination(self) -> None:
         stats = self.migrate(apply=False)
-        self.assertEqual((stats.would_move, stats.would_remove_links), (2, 1))
+        self.assertEqual((stats.would_move, stats.would_remove_links), (1, 1))
         self.assertTrue(self.source_skill.is_file())
-        self.assertTrue(self.legacy.is_dir())
         self.assertTrue(self.link.is_symlink())
         self.assertFalse((self.root / "external").exists())
 
-    def test_move_preserves_upstream_and_rebases_catalog_without_duplicate_links(self) -> None:
-        original_marker = (self.legacy / self.sync.MARKER_FILE).read_bytes()
+    def test_move_preserves_upstream_and_removes_duplicate_links(self) -> None:
         original_body = self.source_skill.read_bytes()
         stats = self.migrate(apply=True)
-        self.assertEqual((stats.moved, stats.removed_links, stats.conflicts), (2, 1, 0))
+        self.assertEqual((stats.moved, stats.removed_links, stats.conflicts), (1, 1, 0))
         target = self.root / "external/upstream-bundle"
         self.assertEqual((target / "skills/example/SKILL.md").read_bytes(), original_body)
         self.assertEqual((target / "LICENSE").read_text(), "Upstream license.\n")
-        xcode = self.root / "external/xcode/xcode-skill-alpha"
-        self.assertEqual((xcode / self.sync.MARKER_FILE).read_bytes(), original_marker)
         self.assertFalse(self.source.exists())
-        self.assertFalse(self.legacy.exists())
         self.assertFalse(self.link.is_symlink())
-        catalog = json.loads((self.state / "catalog.json").read_text())
-        self.assertEqual(catalog["skills_root"], str(xcode.parent))
-        self.assertEqual(catalog["skills"][0]["path"], str(xcode))
-        snapshot = (self.state / "catalog.json").read_bytes()
         repeated = self.migrate(apply=True)
         self.assertEqual((repeated.moved, repeated.conflicts), (0, 0))
-        self.assertEqual((self.state / "catalog.json").read_bytes(), snapshot)
 
     def test_destination_conflict_preserves_all_original_installations(self) -> None:
         destination = self.root / "external/upstream-bundle"
@@ -488,7 +462,6 @@ class ExternalSkillMigrationTests(unittest.TestCase):
         stats = self.migrate(apply=True)
         self.assertEqual(stats.conflicts, 1)
         self.assertTrue(self.source_skill.exists())
-        self.assertTrue(self.legacy.exists())
         self.assertTrue(self.link.is_symlink())
         self.assertEqual((destination / "LICENSE").read_text(), "Keep existing destination.")
 
@@ -513,28 +486,17 @@ class ExternalSkillMigrationTests(unittest.TestCase):
         )
         self.assertEqual(result.stdout.strip(), remote_url)
 
-    def test_reserved_directory_names_block_case_variants_before_moving(self) -> None:
-        for name in ("XCODE", "Manual"):
-            with self.subTest(name=name):
-                root = self.base / f"empty-skills-{name}"
-                root.mkdir()
-                source = self.base / name
-                source.mkdir()
-                (source / "SKILL.md").write_text("---\nname: example\ndescription: Example.\n---\n")
-                stats = MODULE.MigrationStats()
-                with contextlib.redirect_stdout(io.StringIO()):
-                    MODULE.migrate_external_skills(
-                        root, self.base, True, {"external-skills"}, stats, [source]
-                    )
-                self.assertEqual(stats.conflicts, 1)
-                self.assertTrue((source / "SKILL.md").is_file())
-                self.assertFalse((root / "external").exists())
-
-    def test_unmanaged_reserved_directory_blocks_the_whole_migration(self) -> None:
-        (self.legacy / self.sync.MARKER_FILE).unlink()
-        stats = self.migrate(apply=True)
+    def test_legacy_container_name_blocks_case_variants_before_moving(self) -> None:
+        source = self.base / "Manual"
+        source.mkdir()
+        (source / "SKILL.md").write_text("---\nname: example\ndescription: Example.\n---\n")
+        stats = MODULE.MigrationStats()
+        with contextlib.redirect_stdout(io.StringIO()):
+            MODULE.migrate_external_skills(
+                self.root, self.base, True, {"external-skills"}, stats, [source]
+            )
         self.assertEqual(stats.conflicts, 1)
-        self.assertTrue(self.source_skill.exists())
+        self.assertTrue((source / "SKILL.md").is_file())
         self.assertFalse((self.root / "external").exists())
 
     def test_symbolic_link_destination_cannot_redirect_moved_data(self) -> None:
@@ -551,18 +513,6 @@ class ExternalSkillMigrationTests(unittest.TestCase):
         stats = self.migrate(apply=True)
         self.assertEqual(stats.conflicts, 1)
         self.assertTrue(self.source_skill.exists())
-        self.assertTrue(self.legacy.exists())
-
-    def test_catalog_failure_restores_directories_links_and_previous_catalog(self) -> None:
-        snapshot = {path.name: path.read_bytes() for path in self.state.iterdir()}
-        with mock.patch.object(self.sync, "write_catalog", side_effect=OSError("catalog failure")):
-            stats = self.migrate(apply=True)
-        self.assertEqual(stats.conflicts, 1)
-        self.assertTrue(self.source_skill.exists())
-        self.assertTrue(self.legacy.exists())
-        self.assertTrue(self.link.is_symlink())
-        self.assertEqual(self.link.resolve(), self.source_skill.parent)
-        self.assertEqual({path.name: path.read_bytes() for path in self.state.iterdir()}, snapshot)
 
     def test_cli_defaults_to_dry_run_and_only_runs_external_group(self) -> None:
         with contextlib.redirect_stdout(io.StringIO()):
@@ -571,7 +521,6 @@ class ExternalSkillMigrationTests(unittest.TestCase):
                 "--external-source", str(self.source),
             ])
         self.assertEqual(result, 0)
-        self.assertTrue(self.legacy.exists())
         self.assertFalse((self.root / "external").exists())
 
 
@@ -589,9 +538,9 @@ class FlatExternalRepositoryTests(unittest.TestCase):
             skill.parent.mkdir(parents=True)
             skill.write_text(f"---\nname: {name}\ndescription: Example.\n---\nBody.\n")
             (bundle / "LICENSE").write_text("Preserve upstream license.\n")
-        self.xcode_marker = self.external / "xcode/sentinel.txt"
-        self.xcode_marker.parent.mkdir()
-        self.xcode_marker.write_text("Do not change generated installations.")
+        self.external_marker = self.external / "existing-repository/sentinel.txt"
+        self.external_marker.parent.mkdir()
+        self.external_marker.write_text("Do not change existing repositories.")
 
     def migrate(self, *, apply: bool, extra: list[str] | None = None) -> int:
         args = ["--only", "external-skills", "--skills-root", str(self.root)]
@@ -612,7 +561,7 @@ class FlatExternalRepositoryTests(unittest.TestCase):
             self.assertTrue((bundle / "skills/example/SKILL.md").is_file())
             self.assertEqual((bundle / "LICENSE").read_text(), "Preserve upstream license.\n")
         self.assertFalse(self.legacy.exists())
-        self.assertEqual(self.xcode_marker.read_text(), "Do not change generated installations.")
+        self.assertEqual(self.external_marker.read_text(), "Do not change existing repositories.")
         self.assertEqual(self.migrate(apply=True), 0)
 
     def test_collision_blocks_all_moves_and_preserves_the_existing_target(self) -> None:
@@ -645,8 +594,8 @@ class FlatExternalRepositoryTests(unittest.TestCase):
         self.assertTrue((self.legacy / "beta-repository/LICENSE").is_file())
         self.assertFalse((self.external / "alpha-repository").exists())
 
-    def test_explicit_repository_cannot_claim_the_generated_installation_directory(self) -> None:
-        source = self.base / "xcode"
+    def test_explicit_repository_cannot_claim_existing_directory(self) -> None:
+        source = self.base / "existing-repository"
         source.mkdir()
         (source / "SKILL.md").write_text("---\nname: example\ndescription: Example.\n---\n")
         self.assertEqual(self.migrate(apply=True, extra=["--external-source", str(source)]), 2)

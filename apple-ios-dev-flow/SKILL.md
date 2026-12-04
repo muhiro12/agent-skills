@@ -38,10 +38,9 @@ completion with evidence.
 - Consult the relevant developer-principle domain when a reusable architectural,
   product, or workflow tradeoff matters. Current user instructions and hard
   repository constraints take precedence over older principles.
-- Prefer matching Xcode-provided skills from the active skill inventory. The
-  generated `sync-xcode-skills/state/catalog.md` beside the installed skills is
-  an additional discovery source. Check it once when useful; do not repeatedly
-  reload it through every specialist.
+- Prefer matching Apple-provided `xcode-integration:` plugin skills from the
+  active skill inventory. If no matching guidance is available, use current
+  Apple documentation; do not repeatedly reload the same guidance.
 - Load only specialists that change the current decision. HIG, Swift correctness,
   and local style remain constraints without requiring a full portfolio audit
   for a small edit. Reuse guidance already read in this task.
