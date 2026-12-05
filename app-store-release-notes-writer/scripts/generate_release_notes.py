@@ -378,25 +378,52 @@ def load_locales_from_xcstrings(xcstrings_path: Path) -> tuple[str | None, set[s
     return source_language, locales
 
 
-def resolve_pbxproj_path(project_path: Path) -> Path:
-    if project_path.is_file() and project_path.name == "project.pbxproj":
+PROJECT_FILENAMES = ("project.pbxproj", "project.xcproj")
+
+
+def resolve_project_file(project_path: Path) -> Path:
+    if project_path.is_file() and project_path.name in PROJECT_FILENAMES:
         return project_path
 
     if project_path.is_dir() and project_path.suffix == ".xcodeproj":
-        pbxproj_path = project_path / "project.pbxproj"
-        if pbxproj_path.exists():
-            return pbxproj_path
+        for name in PROJECT_FILENAMES:
+            candidate = project_path / name
+            if candidate.is_file():
+                return candidate
 
-    raise RuntimeError(f"Could not locate project.pbxproj from: {project_path}")
+    raise RuntimeError(f"Could not locate project.pbxproj or project.xcproj from: {project_path}")
 
 
-def load_locales_from_pbxproj(project_path: Path) -> set[str]:
-    pbxproj_path = resolve_pbxproj_path(project_path)
-    content = pbxproj_path.read_text()
+def load_project_locales(project_path: Path) -> tuple[str | None, set[str]]:
+    project_file = resolve_project_file(project_path)
+    content = project_file.read_text(encoding="utf-8")
+    if project_file.name == "project.xcproj":
+        # Match complete string literals first so comment markers and commas inside them survive.
+        string = r'"(?:\\.|[^"\\])*"'
+        content = re.sub(string + r'|//[^\r\n]*|/\*.*?\*/',
+                         lambda m: m[0] if m[0].startswith('"') else ' ', content, flags=re.DOTALL)
+        content = re.sub(string + r'|,(?=\s*[\]}])', lambda m: '' if m[0] == ',' else m[0], content)
+        try:
+            document = json.loads(content)
+        except json.JSONDecodeError as error:
+            raise RuntimeError(f"Failed to parse {project_file}: {error}") from error
+        settings = document.get("localizations", {}) if isinstance(document, dict) else None
+        if not isinstance(settings, dict):
+            raise RuntimeError(f"Invalid localizations in {project_file}")
+        source = settings.get("development")
+        supported = settings.get("supported", [])
+        if source is not None and not isinstance(source, str):
+            raise RuntimeError(f"Invalid development locale in {project_file}")
+        if not isinstance(supported, list) or not all(isinstance(item, str) for item in supported):
+            raise RuntimeError(f"Invalid supported locales in {project_file}")
+        locales = set(supported)
+        if source:
+            locales.add(source)
+        return source, locales
 
     match = re.search(r"knownRegions\s*=\s*\((.*?)\);", content, re.DOTALL)
     if not match:
-        return set()
+        return None, set()
 
     body = match.group(1)
     locales: set[str] = set()
@@ -406,7 +433,7 @@ def load_locales_from_pbxproj(project_path: Path) -> set[str]:
             continue
         locales.add(normalized)
 
-    return locales
+    return None, locales
 
 
 def locale_family(locale: str) -> str | None:
@@ -800,7 +827,7 @@ def write_locale_files(output_dir: Path, localized_notes: dict[str, LocaleNotes]
     atomic_write_text(output_dir / OUTPUT_MANIFEST_NAME, manifest_content)
 
 
-def iter_repo_files(repository_path: Path, *, file_name: str | None = None, suffix: str | None = None) -> list[Path]:
+def find_repo_paths(repository_path: Path, *, file_name: str | None = None, directory_suffix: str | None = None) -> list[Path]:
     matches: list[Path] = []
     for root, dir_names, file_names in os.walk(repository_path):
         dir_names[:] = sorted(
@@ -808,10 +835,10 @@ def iter_repo_files(repository_path: Path, *, file_name: str | None = None, suff
         )
 
         root_path = Path(root)
-        for entry_name in sorted(file_names):
+        for entry_name in sorted(dir_names if directory_suffix else file_names):
             if file_name and entry_name != file_name:
                 continue
-            if suffix and not entry_name.endswith(suffix):
+            if directory_suffix and not entry_name.endswith(directory_suffix):
                 continue
             matches.append(root_path / entry_name)
 
@@ -839,7 +866,7 @@ def detect_default_xcstrings(repository_path: Path) -> Path | None:
     if existing_direct:
         return choose_preferred_path(existing_direct)
 
-    discovered = iter_repo_files(repository_path, file_name="Localizable.xcstrings")
+    discovered = find_repo_paths(repository_path, file_name="Localizable.xcstrings")
     return choose_preferred_path(discovered)
 
 
@@ -848,7 +875,7 @@ def detect_default_project(repository_path: Path) -> Path | None:
     if direct_candidates:
         return direct_candidates[0]
 
-    discovered = iter_repo_files(repository_path, suffix=".xcodeproj")
+    discovered = find_repo_paths(repository_path, directory_suffix=".xcodeproj")
     return choose_preferred_path(discovered)
 
 
@@ -889,7 +916,7 @@ def parse_arguments() -> argparse.Namespace:
         help="Regex to exclude commit subjects (repeatable)",
     )
     parser.add_argument("--xcstrings", help="Path to Localizable.xcstrings")
-    parser.add_argument("--project", help="Path to .xcodeproj or project.pbxproj")
+    parser.add_argument("--project", help="Path to .xcodeproj, project.pbxproj, or project.xcproj")
     parser.add_argument(
         "--source-locale",
         help="Force source locale (for example: en or ja)",
@@ -970,7 +997,7 @@ def main() -> int:
             exclude_subject_patterns=exclude_patterns,
         )
 
-        detected_source_locale = "en"
+        detected_source_locale = None
         detected_locales: set[str] = set()
 
         xcstrings_path: Path | None = None
@@ -991,8 +1018,11 @@ def main() -> int:
         else:
             project_path = detect_default_project(repository_path)
 
-        if project_path and project_path.exists():
-            detected_locales.update(load_locales_from_pbxproj(project_path))
+        if project_path:
+            project_source, locales = load_project_locales(project_path)
+            detected_locales.update(locales)
+            detected_source_locale = detected_source_locale or project_source
+        detected_source_locale = detected_source_locale or "en"
 
         if arguments.locales:
             locales = parse_locale_override(arguments.locales)

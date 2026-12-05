@@ -26,7 +26,7 @@ Use this skill when the user asks to:
 - Confirm target app version and release date.
 
 2. Resolve locale coverage.
-- Read `Localizable.xcstrings` and `*.xcodeproj/project.pbxproj`.
+- Read `Localizable.xcstrings` and the Xcode project's `project.pbxproj` or `project.xcproj`.
 - Exclude `Base` from output locales.
 - Preserve stable locale order for reproducible outputs.
 - Emit locale blocks in App Store Connect display order for the supported locales shown in the UI: `en`, `es`, `fr`, `zh-Hans`, `ja`.

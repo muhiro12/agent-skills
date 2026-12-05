@@ -21,6 +21,36 @@ SPEC.loader.exec_module(MODULE)
 
 
 class GenerateReleaseNotesTests(unittest.TestCase):
+    def test_modern_project_locales_from_bundle_or_file(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            bundle = root / "Sources" / "Example.xcodeproj"
+            bundle.mkdir(parents=True)
+            project = bundle / "project.xcproj"
+            project.write_text('''{
+                // Xcode project files can contain trailing commas and comments.
+                "note": "https://example.invalid/a,] /* literal */",
+                "localizations": {
+                    "development": "fr",
+                    "supported": ["Base", "ja", "zh-Hans", "es", "en", /* note */ ],
+                },
+            }''')
+            self.assertEqual(MODULE.detect_default_project(root), bundle)
+            for path in (bundle, project):
+                source, locales = MODULE.load_project_locales(path)
+                self.assertEqual(source, "fr")
+                self.assertEqual(MODULE.normalize_locale_order(locales, source),
+                                 ["en", "es", "fr", "zh-Hans", "ja"])
+
+    def test_legacy_project_locales(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            bundle = Path(temporary_directory) / "Example.xcodeproj"
+            bundle.mkdir()
+            project = bundle / "project.pbxproj"
+            project.write_text('knownRegions = (\n Base,\n en,\n "zh-Hans",\n);')
+            for path in (bundle, project):
+                self.assertEqual(MODULE.load_project_locales(path), (None, {"Base", "en", "zh-Hans"}))
+
     def notes(self, value: str) -> object:
         return MODULE.LocaleNotes(intro=None, items=[value], outro=None)
 
