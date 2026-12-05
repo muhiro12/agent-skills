@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -21,6 +22,25 @@ SPEC.loader.exec_module(MODULE)
 
 
 class GenerateReleaseNotesTests(unittest.TestCase):
+    def test_cli_only_emits_an_explicit_release_date(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            repo = Path(temporary_directory)
+            subprocess.run(["git", "init", "-q", str(repo)], check=True)
+            subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                            "-c", "commit.gpgSign=false", "commit", "-qm", "Initial", "--allow-empty"],
+                           cwd=repo, check=True)
+            base = [sys.executable, str(SCRIPT_PATH), "--repo", str(repo), "--from-ref", "HEAD"]
+            for date in (None, "2026-10-21"):
+                args = base + (["--date", date] if date else [])
+                markdown = subprocess.check_output(args, text=True)
+                document = json.loads(subprocess.check_output(args + ["--output-format", "json"]))
+                if date:
+                    self.assertIn(f"Release date: {date}\n", markdown)
+                    self.assertEqual(document["releaseDate"], date)
+                else:
+                    self.assertNotIn("Release date:", markdown)
+                    self.assertNotIn("releaseDate", document)
+
     def test_modern_project_locales_from_bundle_or_file(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)

@@ -5,7 +5,7 @@ Use this structure for App Store Connect:
 ## Metadata
 
 - Version: `<version>`
-- Release date: `<YYYY-MM-DD>`
+- Release date (when supplied): `<YYYY-MM-DD>`
 - Commit range: `<from-ref>..<to-ref>`
 - Source locale: `<source-locale>`
 - Target locales: `<comma-separated locales>`

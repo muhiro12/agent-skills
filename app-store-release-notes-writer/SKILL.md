@@ -23,7 +23,7 @@ Use this skill when the user asks to:
 
 1. Confirm release scope.
 - Resolve exact git range (`<previous-tag>..<current-tag>` or equivalent).
-- Confirm target app version and release date.
+- Confirm the target app version. Supply `--date YYYY-MM-DD` only when the release date is known.
 
 2. Resolve locale coverage.
 - Read `Localizable.xcstrings` and the Xcode project's `project.pbxproj` or `project.xcproj`.

@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import datetime
 import json
 import os
 import re
@@ -667,7 +666,7 @@ def render_locale_text(locale_notes: LocaleNotes) -> str:
 def render_markdown(
     localized_notes: dict[str, LocaleNotes],
     version: str | None,
-    release_date: str,
+    release_date: str | None,
     from_ref: str,
     to_ref: str,
     source_locale: str,
@@ -682,7 +681,8 @@ def render_markdown(
 
     if version:
         lines.append(f"Version: {version}")
-    lines.append(f"Release date: {release_date}")
+    if release_date:
+        lines.append(f"Release date: {release_date}")
     lines.append(f"Commit range: `{from_ref}..{to_ref}`")
     lines.append(f"Source locale: {source_locale}")
     lines.append(f"Target locales: {', '.join(locales)}")
@@ -702,7 +702,7 @@ def render_markdown(
 def render_json(
     localized_notes: dict[str, LocaleNotes],
     version: str | None,
-    release_date: str,
+    release_date: str | None,
     from_ref: str,
     to_ref: str,
     source_locale: str,
@@ -710,7 +710,6 @@ def render_json(
 ) -> str:
     payload = {
         "version": version,
-        "releaseDate": release_date,
         "commitRange": f"{from_ref}..{to_ref}",
         "sourceLocale": source_locale,
         "style": style,
@@ -723,6 +722,8 @@ def render_json(
             for locale, notes in localized_notes.items()
         },
     }
+    if release_date:
+        payload["releaseDate"] = release_date
     return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
 
@@ -972,10 +973,6 @@ def main() -> int:
     try:
         validate_repository(repository_path)
 
-        release_date = arguments.date
-        if not release_date:
-            release_date = datetime.date.today().isoformat()
-
         exclude_patterns = list(DEFAULT_EXCLUDE_SUBJECT_PATTERNS)
         for raw_pattern in arguments.exclude_subject_regex:
             try:
@@ -1064,7 +1061,7 @@ def main() -> int:
             output_content = render_json(
                 localized_notes=localized_notes,
                 version=arguments.version,
-                release_date=release_date,
+                release_date=arguments.date,
                 from_ref=arguments.from_ref,
                 to_ref=arguments.to_ref,
                 source_locale=source_locale,
@@ -1074,7 +1071,7 @@ def main() -> int:
             output_content = render_markdown(
                 localized_notes=localized_notes,
                 version=arguments.version,
-                release_date=release_date,
+                release_date=arguments.date,
                 from_ref=arguments.from_ref,
                 to_ref=arguments.to_ref,
                 source_locale=source_locale,
