@@ -35,7 +35,11 @@ Use this skill when the user asks to:
 
 3. Generate source draft.
 - Run `scripts/generate_release_notes.py` and extract user-visible changes.
-- Keep 2 to 5 outcome-focused bullets.
+- Keep 2 to 5 outcome-focused bullets. For an existing feature, include a change
+  when readers can recognize a meaningful improvement. Describe a fix by the
+  symptom it resolves. Omit routine tuning with little consequence for readers.
+- Lead with what people can now do. Keep instructions for a confirmation screen
+  in the app unless readers need them to decide whether or how to update.
 
 4. Apply App Store style.
 - Use `--style app-store` for intro + bullets (+ optional outro).
@@ -43,7 +47,8 @@ Use this skill when the user asks to:
 - Use `--exclude-subject-regex` to filter noisy commits.
 
 5. Localize per locale.
-- Emit one locale block per supported App Store language.
+- Emit one locale block per supported App Store language. Apply editorial cuts
+  and corrections to every locale so the final texts cover the agreed changes.
 - Before finalizing translations, check the supplied terminology requirements, existing translations, and official localized feature names.
 - For uncertain translations, keep explicit placeholders and mark them as review-needed.
 
