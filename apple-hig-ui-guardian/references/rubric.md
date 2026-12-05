@@ -18,6 +18,12 @@ Use this rubric for creation, audit, and repair. The goal is not to make every a
 
 ### 2. Navigation and Information Architecture
 
+On iOS, keep familiar navigation behavior when applying a design system.
+Let the navigation container manage the large title where appropriate, its
+collapse on scroll, and the back transition. When adding a header, check these
+behaviors in the actual screen. On returning from detail, check what a row
+highlight communicates in a compact stack and in a sidebar with visible detail.
+
 - Create: Use standard navigation structures such as `NavigationStack`, tab bars, sidebars, sheets, popovers, menus, and toolbars according to the task.
 - Audit: Check whether people can tell where they are, what the primary task is, how to go back, and where destructive or modal actions will lead.
 - Fix: Move primary destinations into expected containers and keep modal presentation for temporary, focused tasks.
