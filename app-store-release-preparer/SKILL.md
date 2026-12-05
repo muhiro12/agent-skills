@@ -23,6 +23,11 @@ Use existing locale mappings; do not infer regional Store identifiers solely
 from language codes in a string catalog. Ask only about material ambiguities
 that existing configuration and the user's instructions do not resolve.
 
+If no candidate is pinned, start from the latest intended development work,
+including local commits. Record its SHA and compare it with the remote branch
+when relevant to the task. Identify uncommitted changes separately. Keep an
+explicitly selected or reviewed candidate pinned until the owner changes it.
+
 Inspect the repository's Apogee integration, resolved version, command help,
 and matching documentation. Assume Apogee is available, but verify each needed
 capability in the actual executable. Do not assume a local patched dependency
@@ -38,10 +43,14 @@ Store short-lived plans, captures, and recovery material outside public files.
 
 ## Prepare the Resources
 
-1. **Version:** Reuse the matching remote version when present. Otherwise use
-   Apogee's version-creation plan and apply within the user's authorization,
-   then read back the app, platform, version, and state. A local version setting
-   or successful authentication does not establish a remote version record.
+1. **Version:** Reuse the matching remote version and its configured release option when
+   present. For a new version, use the previous version's release option as the
+   default when available. Follow the intended release plan for a first release
+   or an explicit policy change. Set the
+   option explicitly in Apogee's creation plan and verify it after applying.
+   If the previous release had a scheduled date, establish the intended date
+   for this release. Read back the app, platform, version, state, and release
+   option.
 2. **What's New:** Use the available `app-store-release-notes-writer` skill for
    the resolved Git range and locale coverage. Review user-visible claims
    against the actual candidate. Write finalized text into the repository's
@@ -100,7 +109,11 @@ do not silently make disposable dependency patches the normal preparation path.
 
 Return a concise summary of the version, revision/range, locales,
 text changes, screenshot coverage and capture method, actual remote verification,
-and deferred work with its next concrete step. Link reviewable local assets.
+and deferred work with its next concrete step. Report the release option and
+any scheduled date. When build selection is in scope, distinguish the intended
+candidate, the observed remote SHA, and the build verified for that SHA. If a
+requested condition fails before build lookup, report the build as unchecked.
+Link reviewable local assets.
 Use a small status table when several locales or resources differ.
 
 Store preparation does not itself attach a build, submit for review, release the
