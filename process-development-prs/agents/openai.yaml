@@ -1,0 +1,4 @@
+interface:
+  display_name: "Process Development PRs"
+  short_description: "Review and integrate queued development PRs"
+  default_prompt: "Use $process-development-prs to process the authorized development PR queue in this local project."
