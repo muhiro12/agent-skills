@@ -10,6 +10,22 @@ authority named by the caller. For scheduled use, load this installed skill
 and the trusted baseline instructions before opening candidate files. The
 schedule owns cadence and authority. The skill supplies the shared procedure.
 
+## Check remaining usage for scheduled polls
+
+At the start of a scheduled poll, before querying GitHub or touching intake
+state, read the signed-in host's live Codex usage via `get_usage_limits`.
+Read it again immediately before acquiring a claim for each PR. Use the
+account's Codex bucket in `rateLimitsByLimitId`, or the legacy Codex
+`rateLimits` snapshot if the keyed view is absent. For each reported window,
+remaining percent is 100 minus `usedPercent`. An absent optional window adds
+no limit. Require at least one reported window and a valid numeric usage
+percentage for every reported window.
+
+If any reported window has **10% or less remaining**, or current usage cannot
+be established, end this poll before starting the next piece of work. Leave
+unstarted PRs eligible for the next scheduled poll. This check is made
+between PRs with no claim held. Finish and release an existing claim normally.
+
 ## Select and claim work
 
 1. In the selected local project, verify the base repository against the
