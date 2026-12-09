@@ -49,21 +49,32 @@ schedule owns cadence and authority. The skill supplies the shared procedure.
 
 ## Refine and integrate
 
-- Use passive publication checks on notes and outgoing history before merging
-  even when there are no correction commits. Inspect the PR text, individual commits including messages and intermediate
-  content, and combined diff for unintended publication before executing
-  candidate code. Check changes to executable build/test hooks, dependencies
-  and local agent instructions before using them. For a suspected disclosure,
-  immediately report the repository, PR and safe location in the private run
-  result without copying the value. Stop publication and record incident.
-  Leave revocation, history changes and public incident communication to the
-  owner unless separately authorized.
-- Use the installed `refine-development-changes` workflow for active corrections.
-  Follow the project's applicable Apple development and verification workflows.
-  Verify the selected toolchain and any required local MCP with an actual
-  relevant operation. If an unavailable capability affects required evidence,
-  record the gap. Preserve the worktree for recovery when it contains unique
-  work. Reuse valid work and evidence for matching revisions.
+- Inspect PR notes, each commit (including its message and intermediate content)
+  and the combined diff before running candidate code. Apply passive publication
+  checks even when there are no correction commits. Inspect executable hooks,
+  dependencies and agent instructions before using them.
+- Routine provenance such as the implementation tool, OS, isolated checkout,
+  use of development guidance, and completed or omitted checks can proceed
+  through review without owner approval or editing the PR body. Use stated
+  limitations to plan verification against the actual change and project rules.
+  Hold a PR when a specific item plausibly exposes protected material, such as
+  a credential, customer data or private document contents. Identify the
+  material's category, safe location and exposure concern without repeating
+  the value. Stop publication for that PR, record `incident` and notify the
+  owner privately at once. Continue independent PRs. Leave revocation, public
+  communication and history changes to the owner unless separately authorized.
+- Use the installed `refine-development-changes` workflow for corrections.
+  Follow project verification rules and use the selected Xcode and Xcode MCP
+  first for applicable Apple checks. When the necessary MCP operation is
+  unavailable, fails, or awaits interactive setup, try an already authorized
+  repository route or official Apple tool that observes the same behavior.
+  For example, `xcodebuild` can supply build or test evidence, and
+  `xcrun simctl io` can capture a Simulator screen once the relevant view is
+  visible. A successful build or launch cannot establish the displayed text
+  or its accessibility behavior. Respect permissions on the underlying action
+  and any explicitly required method. Record the concrete gap, fallback
+  evidence and residual coverage. Defer only checks still blocked. Preserve
+  unique work and reuse valid evidence for matching inputs.
 - Correct violations of agreed behavior. Bring any new or changed product
   promise, ambiguous intent or irreversible decision to the owner. Report a
   proposed choice and practical impact privately. Use `decision` for this case.
