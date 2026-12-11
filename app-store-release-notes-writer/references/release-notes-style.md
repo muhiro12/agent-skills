@@ -8,21 +8,17 @@
 
 ## Preferred Style
 
-Use this structure for each locale:
+When the app has no established format, a short release note can use:
 
 1. Intro sentence (one short paragraph)
 2. Bullet list (2-5 items)
 3. Optional closing sentence
 
-Example tone (Japanese):
-
-- Intro: `<AppName> <Version>では、操作性と安定性を改善しました。`
-- Bullets: concrete user-facing improvements
-- Outro: `日々の入力がさらにスムーズになるアップデートです。`
-
 ## Writing Rules
 
-- Start bullets with action-oriented phrasing.
+- Describe the task in terms a person using the app would recognize. For a
+  confirmed crash when opening a saved document, “Fixed a crash when opening
+  a saved document” gives readers the relevant detail.
 - Keep one change per bullet.
 - Focus on outcomes and behavior changes.
 - Avoid internal terms (class names, refactors, file paths).
@@ -38,7 +34,9 @@ Example tone (Japanese):
 ## Commit Filtering Guidance
 
 - Exclude internal-only commits such as docs/agent updates or pure version bump labels.
-- Keep changes that users can notice in app behavior, UX, stability, or performance.
+- Mention a performance change when a reader would notice the effect, such as
+  a long list opening faster. A brief maintenance line can cover several minor
+  fixes. Include it only when supported by the release.
 
 ## Final Checklist
 

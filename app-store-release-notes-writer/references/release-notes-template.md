@@ -1,6 +1,6 @@
 # App Store "What's New" Template
 
-Use this structure for App Store Connect:
+Use the app's established style for the locale text. The example below provides a fallback.
 
 ## Metadata
 

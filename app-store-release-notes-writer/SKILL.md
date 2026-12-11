@@ -34,15 +34,20 @@ Use this skill when the user asks to:
 - Do not move the source locale to the front if that would break the App Store Connect display order.
 
 3. Generate source draft.
-- Run `scripts/generate_release_notes.py` and extract user-visible changes.
-- Keep 2 to 5 outcome-focused bullets. For an existing feature, include a change
-  when readers can recognize a meaningful improvement. Describe a fix by the
-  symptom it resolves. Omit routine tuning with little consequence for readers.
-- Lead with what people can now do. Keep instructions for a confirmation screen
-  in the app unless readers need them to decide whether or how to update.
+- Use `scripts/generate_release_notes.py` to inventory candidate changes. Rewrite
+  commit subjects around what people can do or what now works reliably.
+- Give prominent changes their own space. For a significant fix, describe the
+  symptom people experienced. Group smaller fixes in a brief line when useful,
+  and omit internal tuning with no meaningful effect on the reader.
+- Keep instructions for a confirmation screen in the app unless readers need
+  them to decide whether or how to update.
 
-4. Apply App Store style.
-- Use `--style app-store` for intro + bullets (+ optional outro).
+4. Apply the app's editorial style.
+- Compare recent published What's New text for the same app and locale. Use
+  an earlier release when the latest is atypical. Follow the established
+  opening, paragraph or bullet layout, tone, and level of detail unless the
+  user requests a change. When examples are unavailable, use the
+  [style guide](references/release-notes-style.md) as a fallback.
 - Use `--include-outro` only when it improves readability.
 - Use `--exclude-subject-regex` to filter noisy commits.
 
@@ -54,7 +59,10 @@ Use this skill when the user asks to:
 
 6. Final quality checks.
 - Validate version/date/range consistency.
-- Ensure text emphasizes user benefit and behavior changes.
+- Compare the finished text in each locale, including the copy prepared for
+  pasting or upload, with the published examples when available. Check the
+  opening and layout as well as wording. Match names for features and actions
+  to the labels people see in that language in the app.
 - Ensure output is directly pasteable to App Store Connect.
 
 ## Safety / Guardrails
