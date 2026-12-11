@@ -35,7 +35,7 @@ entrypoints, availability landmarks, and provenance.
 | Context ownership, actors, save failures, editing and cancellation | [contexts-and-mutations.md](references/contexts-and-mutations.md) |
 | Existing-store upgrades, versioned schemas, Core Data adoption, store relocation | [migrations.md](references/migrations.md) |
 | Predicates, fetch performance, SwiftUI observation, persistent history | [queries-and-history.md](references/queries-and-history.md) |
-| CloudKit, App Groups, widgets, App Intents, other processes | [cloudkit-and-surfaces.md](references/cloudkit-and-surfaces.md) |
+| CloudKit schema initialization, asset fields, sync verification, App Groups, widgets and App Intents | [cloudkit-and-surfaces.md](references/cloudkit-and-surfaces.md) |
 | Disk durability, rollback, external resources, persistence tests | [verification.md](references/verification.md) |
 | Investigating missing data, rollback, predicates, or cloud-field compatibility | [known-issues.md](references/known-issues.md) |
 

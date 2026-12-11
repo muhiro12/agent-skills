@@ -56,6 +56,41 @@ Treat development-schema initialization and production deployment as
 separate actions with their own authorization. Do not deploy or reset CloudKit
 as part of an ordinary local implementation check.
 
+## Verifying the CloudKit representation
+
+SwiftData uses Core Data's mirroring for automatic sync. During release review,
+compare the candidate model with the fields and types in the intended container
+and environment. For initial schema setup, use the same model with
+[Apple's SwiftData procedure](https://developer.apple.com/documentation/swiftdata/syncing-model-data-across-a-persons-devices).
+Ordinary development writes can create fields as values arrive. Seeing every
+record type after a small sample write leaves optional fields that were nil and
+alternate representations untested. Production rejects writes that require a
+new field. [Schema deployment](https://developer.apple.com/documentation/cloudkit/deploying-an-icloud-container-s-schema)
+copies definitions and indexes without copying development records.
+
+One stored property can have two CloudKit fields. Core Data maps variable-length
+attributes (strings, binary data, and transformables) to an inline field such as
+`CD_payload` and an asset field such as `CD_payload_ckAsset`. The framework
+chooses the representation during serialization. SwiftData's
+[`externalStorage`](https://developer.apple.com/documentation/swiftdata/schema/attribute/option/externalstorage)
+controls local storage placement. It does not force CloudKit to use an asset.
+[Apple's record mapping](https://developer.apple.com/documentation/coredata/reading-cloudkit-records-for-core-data)
+describes the transition. [WWDC19](https://developer.apple.com/videos/play/wwdc2019/202/)
+gave roughly 750 KB for an individual value and 1 MB for the whole record as
+examples of when assets appear. Treat the former as a historical observation
+and account for sibling fields before drawing conclusions from a byte count.
+
+When verifying an affected field, use inputs the app actually accepts. Populate
+the optional value or exercise both a small and a large representation through
+the normal save path. For a generated derivative, measure the bytes the app
+produces from the source. Pixel dimensions alone do not bound the encoded size
+tightly enough to predict the storage path. Include long free text if the app
+accepts it. Inspect the field name and type in Development, then fetch the
+specific record from the intended database and zone. For binary fidelity,
+compare the downloaded bytes or their digest with the locally saved bytes
+after processing. A matching server record verifies that export. A second
+client import is separate evidence when cross-device behavior is in scope.
+
 ## Renaming a synced property
 
 Separate the Swift-facing API name, stored model attribute name, and deployed
