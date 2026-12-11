@@ -122,6 +122,16 @@ Apply the [scheduled run completion rules](#finish-a-scheduled-run) on early exi
   material outcomes or blockers in the local Scheduled inbox. Keep a quiet
   run brief when there is no work.
 
+At the end of a PR review or before deferring it, remove reproducible build
+caches created exclusively for this review once their consumers finish.
+Account for scratch paths outside the worktree and reuse across PRs in the
+same run. Preserve evidence and products needed for a follow-up. In mixed
+directories, remove only disposable contents. Record retained paths, their
+next use and release condition in the private resumption note. Clean up a
+cache handed over by the implementer only when its recorded condition is met
+and ownership has transferred. Revisit retained paths on resumption or
+completion. Leave shared or uncertain paths in place.
+
 ## Finish a scheduled run
 
 For a standalone scheduled poll, archive its own run chat when the sole

@@ -141,6 +141,16 @@ For builds, runs, or runtime verification, read
 needs no runtime setup. Keep Xcode MCP first; use an official-tool fallback only
 for a demonstrated capability gap.
 
+At completion, PR handoff or a pause for later resumption, remove
+reproducible build caches created exclusively for this run once their
+consumers finish.
+Include dedicated DerivedData or package scratch paths outside the worktree.
+For mixed directories, remove only the disposable contents. Preserve shared
+caches, source changes and any built app, test result or diagnostic needed
+for review or resumption. In the private handoff, identify retained paths,
+their next use and when the receiving task can release them. If ownership or
+continued use is unclear, leave the directory in place.
+
 ## Report
 
 State what changed, the material decision, checks that actually completed, and
