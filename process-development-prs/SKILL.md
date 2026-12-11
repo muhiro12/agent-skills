@@ -25,6 +25,7 @@ If any reported window has **10% or less remaining**, or current usage cannot
 be established, end this poll before starting the next piece of work. Leave
 unstarted PRs eligible for the next scheduled poll. This check is made
 between PRs with no claim held. Finish and release an existing claim normally.
+Apply the [scheduled run completion rules](#finish-a-scheduled-run) on early exits.
 
 ## Select and claim work
 
@@ -120,3 +121,22 @@ between PRs with no claim held. Finish and release an existing claim normally.
   a merge, refresh the queue and base before processing another PR. Report
   material outcomes or blockers in the local Scheduled inbox. Keep a quiet
   run brief when there is no work.
+
+## Finish a scheduled run
+
+For a standalone scheduled poll, archive its own run chat when the sole
+outcome is either of the following:
+
+- A successful, complete queue query found no eligible PR.
+- A live usage check confirmed 10% or less remaining and the run deferred
+  before starting any PR.
+
+Consider the whole run. Keep it visible if it reviewed or changed a PR,
+needs owner attention, encountered an error, or could not read usage or the
+queue. An empty queue after a merge does not qualify.
+
+Save the usual short run record first. As the final action for a qualifying
+run, use the desktop app's `set_thread_archived` with `archived: true`
+for this scheduled run's own thread ID from its runtime context. If the
+thread identity is uncertain or the operation is unavailable or fails,
+report that in the run result. Apply this only to the current standalone run.
