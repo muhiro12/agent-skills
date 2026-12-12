@@ -66,8 +66,11 @@ Apply the [scheduled run completion rules](#finish-a-scheduled-run) on early exi
 
 ## Refine and integrate
 
-- Inspect PR notes, each commit (including its message and intermediate content)
-  and the combined diff before running candidate code. Apply passive publication
+- Use the installed [refine-development-changes](../refine-development-changes/SKILL.md)
+  workflow for the initial review of every claimed PR. Review the captured
+  head against the captured base and the agreed behavior. Inspect PR notes,
+  each commit (including its message and intermediate content) and the
+  combined diff before running candidate code. Apply passive publication
   checks even when there are no correction commits. Inspect executable hooks,
   dependencies and agent instructions before using them.
 - Routine provenance such as the implementation tool, OS, isolated checkout,
@@ -80,8 +83,12 @@ Apply the [scheduled run completion rules](#finish-a-scheduled-run) on early exi
   the value. Stop publication for that PR, record `incident` and notify the
   owner privately at once. Continue independent PRs. Leave revocation, public
   communication and history changes to the owner unless separately authorized.
-- Use the installed `refine-development-changes` workflow for corrections.
-  Follow project verification rules and use the selected Xcode and Xcode MCP
+- Use `refine-development-changes` for corrections and re-review. Fix confirmed
+  findings within the agreed scope and rerun the affected checks. Review the
+  revised candidate against the previous findings and check the corrective diff
+  for regressions. Repeat until no actionable findings remain, or defer the PR
+  under the applicable rules.
+- Follow project verification rules and use the selected Xcode and Xcode MCP
   first for applicable Apple checks. When the necessary MCP operation is
   unavailable, fails, or awaits interactive setup, try an already authorized
   repository route or official Apple tool that observes the same behavior.
