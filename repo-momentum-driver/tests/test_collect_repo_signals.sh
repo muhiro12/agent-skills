@@ -40,3 +40,23 @@ if grep -Fq '.build' <<< "$entrypoints"; then
   echo "generated .build tree leaked into entrypoint discovery" >&2
   exit 1
 fi
+
+# Task discovery stays with recent tracked source. Verification evidence is
+# interpreted separately against the active contract.
+mkdir -p "$repo/.build/ci/runs/old"
+printf 'See .build/ci/runs/<RUN_ID>\n' > "$repo/AGENTS.md"
+printf 'old-run-marker\n' > "$repo/.build/ci/runs/old/summary.md"
+printf '// TODO: ignored-marker\n' > "$repo/ignored-cache/Sample/Package.swift"
+printf '// TODO: unrelated-marker\n' > "$repo/Sources/Older.swift"
+git -C "$repo" add AGENTS.md Sources/Older.swift
+git -C "$repo" commit -qm "Add older work"
+printf '// TODO: recent-marker\n' >> "$repo/Sources/App.swift"
+git -C "$repo" add Sources/App.swift
+git -C "$repo" commit -qm "Change recent source"
+
+output="$(bash "$collector" "$repo")"
+grep -Fq 'recent-marker' <<< "$output"
+if grep -Eq 'old-run-marker|ignored-marker|unrelated-marker' <<< "$output"; then
+  echo "unrelated evidence leaked into task selection" >&2
+  exit 1
+fi

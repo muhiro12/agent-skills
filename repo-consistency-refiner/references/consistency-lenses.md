@@ -93,4 +93,4 @@ Useful targets:
 - Prefer three strong findings over ten weak observations.
 - Preserve intentional differences when framework or product constraints explain them.
 - Call out healthy aligned patterns when they help justify a recommendation.
-- Escalate to `高` risk only when a proposed refinement affects many files, shared contracts, or public APIs.
+- Assess the impact of a change on callers, shared contracts and existing data.

@@ -1,6 +1,6 @@
 # Selecting Repository Work
 
-Preserve an active user objective. For an otherwise open continuation request,
+Preserve an active user objective. When the user delegates task selection,
 compare a few concrete candidates from current changes and recent repository
 activity in this order:
 
@@ -18,7 +18,7 @@ unmerged work. High-risk persistence, auth, billing, permissions, or destructive
 changes need clear intent; choose independent safe work while a required decision
 is pending.
 
-Resolve verification from `AGENTS.md`, the project's actual build/test setup,
+Resolve verification from the README, applicable instructions, the project's actual build/test setup,
 and current CI. Prefer official Xcode capabilities for Apple evidence and retain
 repository rule checks. Do not execute an arbitrary script discovered in a tree,
 and do not require a new aggregate wrapper just to continue ordinary work.

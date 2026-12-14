@@ -1,51 +1,35 @@
 ---
 name: repo-momentum-driver
-description: Choose evidence-backed next work for an open-ended repository continuation request.
+description: Select the next repository task when the user delegates that choice. Exclude ordinary continuation of agreed work.
 ---
 
 # Repo Momentum Driver
 
-Use this skill for ambiguous continuation requests such as "続き対応して" or
-"look at recent changes and keep developing". If an objective is already agreed,
-continue it before inventing new work. Keep explanations concise.
+Use this when asked to choose what to work on next from repository evidence.
+A request to continue an existing task keeps its original objective and stopping
+point. If that work is complete, report completion. A request for options or a
+priority assessment stays read-only. Selecting a task and implementing it are
+separate decisions that the user may delegate together.
 
-## Find the Next Useful Work
+## Choose within the request
 
-Read the current repository's README and applicable instructions when present,
-worktree/index changes, recent commits, and relevant planning notes.
-`scripts/collect_repo_signals.sh /path/to/repo` can
-collect a bounded starting inventory; its output is evidence, not a task order.
-Read [references/signal-priority.md](references/signal-priority.md) when choosing
-among competing candidates.
+Start with the current repository's README, applicable instructions, worktree,
+recent commits and relevant plans. Use [the optional inventory](scripts/collect_repo_signals.sh)
+with the repository path for recent changes and possible check entrypoints.
+Inspect current CI evidence separately when the contract calls for it.
+Apply [signal priority](references/signal-priority.md)
+to competing candidates. Check that an apparent issue is still present, matters
+to users and can be verified. Commit proximity and TODOs alone confer no authority.
 
-Prefer unfinished authorized work and confirmed failures over speculative
-cleanup. A TODO near a recent commit is a candidate, not an automatic priority.
-Choose work with clear product value, concrete evidence, a manageable change,
-and a proportionate verification path. Do not create tests solely to increase
-counts or manufacture a task when no useful candidate exists.
+Prefer an unfinished agreed objective. Otherwise, when delegated, select one
+bounded task with concrete evidence. Avoid unrelated cleanup, new product
+policy, dependency migrations and cross-repository changes. If there is no
+justified candidate, explain the gap. Do not manufacture work.
 
-Stay in the current repository unless the user expands scope. Preserve unrelated
-changes. Do not turn an ambiguous continuation into a broad refactor, new product
-policy, dependency migration, or cross-repository cleanup.
+## Finish within scope
 
-## Complete the Agreed Scope
-
-Choose one coherent task at a time, finish it with the relevant tests and docs,
-and reassess against the user's objective. One task is a useful default when
-scope is otherwise undefined, not a mandatory stopping point for a request to
-complete several items or finish a release.
-
-Use suitable available specialists for the chosen implementation task; do not
-select an owner-specific orchestrator. Apply constraints supplied by the current
-request and repository contract. A missing aggregate verify script is not by
-itself a reason to stop: use repository evidence and appropriate native checks.
-Ask only for a material decision that cannot be inferred responsibly.
-
-Use the documented verification contract. If it intentionally produces
-`.build/ci/runs/<RUN_ID>` artifacts, inspect only the newest relevant run; ignore
-stale artifact trees from retired workflows. Exclude generated, cached, private,
-and runtime-owned trees from recursive discovery.
-
-Report the selected work and its evidence, the result, completed verification,
-and any remaining blocker. Do not present a partial task as finished because a
-step count was reached.
+For authorized implementation, preserve unrelated changes, follow the actual
+repository verification contract and use available native checks for uncovered
+behavior. Complete the agreed scope, including multiple items when requested.
+Do not restart task selection after finishing unless the user delegated further
+selection. Report the choice, evidence, outcome, checks and material gaps.

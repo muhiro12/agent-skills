@@ -113,10 +113,10 @@ English, action-focused, and usable from a fresh clone.
 - `product-overview-syncer`: Audits an existing product or architecture overview against current code and applies requested corrections.
 - `refine-development-changes`: Inspects and actively improves selected commits and working changes against applicable development rules and intended behavior, through necessary reimplementation and verification.
 - `release-risk-analyzer`: Reviews the next candidate against a public release, prioritizing primary-data risk in a readable HTML report with short diffs for important hard-to-change contracts.
-- `repo-agent-contract-maintainer`: Maintains concise, clone-ready repository `AGENTS.md` contracts and routes longer guidance to the correct durable layer.
+- `repo-agent-contract-maintainer`: Places repository guidance in the README, durable docs or optional agent instructions so a fresh clone remains usable.
 - `repo-and-app-footprint-inspector`: Diagnoses repository and app size, concentration, maintenance burden, and structural hotspots without modifying source code.
 - `repo-consistency-refiner`: Audits one repository at a time for structural, architectural, workflow, and documentation drift, then proposes low-risk refinements.
-- `repo-momentum-driver`: Continues the agreed repository objective or chooses bounded next work backed by current evidence.
+- `repo-momentum-driver`: Selects bounded next work from repository evidence when the user delegates that choice.
 - `respect-incomes-architecture`: Compares architecture and design intent with a local Incomes checkout and its relevant history, read-only.
 - `skills-batch-auditor`: Reviews custom skills against current usage and tools, fixes deterministic drift, and applies portfolio changes when authorized.
 - `string-catalog-maintainer`: Audits and repairs Xcode string catalogs such as `Localizable.xcstrings` and related localization assets.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Repo Momentum Driver"
-  short_description: "Continue evidence-backed repository work"
-  default_prompt: "Use $repo-momentum-driver to continue the agreed repository work or choose the next evidence-backed task and verify it."
+  short_description: "Choose the next repository task from evidence"
+  default_prompt: "Use $repo-momentum-driver to recommend the next task based on this repository’s recent changes and outstanding work."
