@@ -111,6 +111,7 @@ CONFIG_EXTENSIONS = {
     ".plist",
     ".toml",
     ".xcconfig",
+    ".xcproj",
     ".xcworkspace",
     ".xml",
     ".yaml",
@@ -575,7 +576,9 @@ def analyze_scope_signals(
     technologies = sorted({tech for app in apps for tech in app.get("technologies", [])})
     if any(path.name == "Package.swift" for path in repo_relative_paths):
         technologies.append("Swift Package Manager")
-    if any(path.suffix == ".xcodeproj" for path in repo_relative_paths):
+    if any(path.suffix == ".xcodeproj" or
+           (path.parent.suffix == ".xcodeproj" and path.name in {"project.pbxproj", "project.xcproj"})
+           for path in repo_relative_paths):
         technologies.append("Xcode project")
     if has_ci:
         technologies.append("GitHub Actions / CI scripts")
