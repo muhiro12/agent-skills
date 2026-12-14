@@ -26,9 +26,8 @@ Run from this skill directory:
 python3 scripts/publication_tools.py check
 ```
 
-The supported adapter versions are rg `15.2.x`, Betterleaks **`1.9.0`**, and Git
-`2.38+` within major version 2. The checked installation uses rg `15.2.0` and
-Betterleaks `1.9.0`. Python 3.9 or later is required. Homebrew ripgrep has a pcre2
+The supported adapter versions are rg `15.2.x` or `16.0.0`, Betterleaks **`1.9.0`**, and Git
+`2.38+` within major version 2. Python 3.9 or later is required. Homebrew ripgrep has a pcre2
 runtime dependency; Betterleaks has no formula runtime dependency. Build-only
 dependencies are unnecessary when using the official bottles.
 
