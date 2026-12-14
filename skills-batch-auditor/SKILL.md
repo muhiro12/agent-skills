@@ -131,13 +131,16 @@ ownership. Never delete its ignored user data as part of definition retirement.
 
 ## Decisions and Verification
 
-Choose a clear recommendation: keep, modernize, narrow, merge, split, or retire.
-For a portfolio report, a compact table can record reuse, invocation clarity,
-safety, and maintenance burden on a 1–5 scale; higher burden is worse, higher
-other scores are better. Treat these as qualitative judgments, not measurements.
-Classify roles as core, useful, optional, or retirement candidate when useful.
-State confidence, the concrete reason, and any adoption condition for deferred
-changes. Do not require a large per-skill template in every user response.
+For a model or tool update, sample a workflow whose failure would matter.
+Use matched requests on fresh copies of a disposable fixture, changing only
+the decision under test. For example, ask for an audit, then separately for
+a correction. Define the expected outcome first. Preserve unrelated edits
+and use synthetic data with no live publication target.
+
+Check actual diffs, commits or tool results. Record the model, skill revision,
+and limits of the test. Explicit invocation tests execution, not automatic
+selection. Compare one change at a time before attributing improvements.
+Keep these checks separate from routine static maintenance.
 
 When editing, preserve names and CLI compatibility unless the chosen change
 requires otherwise. Keep `SKILL.md`, `agents/openai.yaml`, referenced resources,
@@ -149,6 +152,6 @@ command. Test changed scripts against meaningful behavior. For a substantial
 instruction change, use a realistic independent forward test when available and
 authorized, following `skill-creator`; do not test wording alone.
 
-Report the important decisions, applied changes, deliberately retained roles,
-and completed versus missing evidence. Put detailed inventory in a reviewable
+Report recommendations with reasons, changes, retained roles, evidence gaps
+and when to revisit deferred options. Put detailed inventory in a reviewable
 local artifact when it would overwhelm the answer.
