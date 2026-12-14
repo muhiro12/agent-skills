@@ -1,79 +1,32 @@
 ---
 name: product-overview-syncer
-description: Audit or update an existing product or architecture overview against current code.
+description: Audit an existing product or architecture overview against code, or update it when requested.
 ---
 
 # Product Overview Syncer
 
-## Overview
+## Check the existing overview
 
-Use this skill to keep an existing product overview document synchronized with repository truth.
-Keep explanations concise while preserving the overview document's existing language and tone.
-This skill is audit-first: detect doc drift against code, then apply only the smallest evidence-backed corrections needed to restore accuracy.
+Start with the requested document or the best matching overview under `docs/`.
+Read it before comparing the implementation. Create a missing overview only
+when explicitly requested.
 
-## Trigger Conditions
+Check the relevant claims against current source and configuration, including
+services, app surfaces, intents, widgets and capabilities. Identify the evidence
+for each discrepancy. Distinguish implemented behavior from plans, design intent
+and questions the code cannot settle. Preserve uncertain text.
 
-Use this skill when the user asks to:
+**For an audit or review alone, report the discrepancies and stop.** Include
+source locations and any material uncertainty. A mismatch does not authorize
+editing the document.
 
-- update or refresh an existing product overview
-- audit architecture or feature summaries against current code
-- sync product or architecture docs after implementation changes
+## Apply requested updates
 
-## Workflow
+Change only the passages where the evidence establishes drift. Preserve the
+document's language, tone, heading order, unrelated edits and Markdown style.
+Add or remove sections only when the existing structure or a confirmed removal
+requires it. Do not infer architecture, ownership or future plans from a name
+or a missing search result.
 
-1. Read the existing overview first.
-- Use the user-provided path when present.
-- Otherwise, locate the best existing overview under `docs/`.
-- Read the current document before inspecting code changes so its section structure, emphasis, and tone become the baseline.
-- Do not create a new overview file unless explicitly requested.
-
-2. Detect drift.
-- Compare the existing document against repository-visible facts only.
-- Collect concrete evidence for:
-  - new services
-  - removed surfaces
-  - new app intents
-  - new widgets
-  - new capabilities
-- Treat this phase as an audit pass first: identify mismatches, omissions, and stale claims before editing anything.
-- Do not edit the document during this phase.
-- If a claim cannot be confirmed from code, mark it as uncertain and leave it untouched.
-
-3. Apply minimal updates.
-- Limit edits to the drift items confirmed in the detection phase.
-- Edit only sections proven to be out of sync.
-- Every changed sentence must map to at least one concrete code reference.
-- Preserve heading hierarchy, section order, document scope, and writing tone from the existing document.
-- Prefer line edits or short paragraph replacements over broad rewrites.
-- Do not add new sections unless the existing structure clearly requires a small extension to reflect proven code reality.
-
-4. Re-check the edited document.
-- Confirm each update is traceable to evidence gathered during drift detection.
-- Confirm unchanged sections remain structurally and tonally intact.
-- Keep Markdownlint compatibility.
-
-## Safety / Guardrails
-
-- Never create a brand-new overview document unless the user explicitly asks for it.
-- Never rewrite the whole document when targeted edits are sufficient.
-- Never speculate about architecture, layering, ownership, intent, or future direction.
-- Never introduce architectural changes that are not directly evidenced by code.
-- Never remove sections unless code clearly shows the documented surface or capability was removed.
-- Keep all edits traceable to concrete repository evidence.
-- When uncertainty remains, preserve the existing wording instead of guessing.
-
-## Response Contract
-
-Report concisely using these sections in the conversation's language:
-
-1. `Target files`
-2. `Changed sections`
-3. `Evidence`: briefly list the code evidence for each changed section
-4. `Deferred items`: list items left unchanged due to uncertainty or missing evidence
-5. `Verification`
-
-## Verification
-
-- Re-read updated sections and confirm each changed statement maps to current code.
-- Confirm unchanged sections preserve prior structure and tone.
-- Confirm the diff reflects only detected drift and contains no speculative architectural edits.
+Read back the affected passages and check the diff against the evidence.
+Report what changed, the supporting code, verification and any unresolved claims.

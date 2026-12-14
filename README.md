@@ -110,7 +110,7 @@ English, action-focused, and usable from a fresh clone.
 - `mh-swift-style`: Applies this repository owner's established Swift formatting and code-organization preferences to Apple-platform code.
 - `organize-photos-for-line-sharing`: Applies the owner's source-aware monthly Photos workflow to build outbound LINE-sharing albums from self-captured originals, preserves their dates, actively corrects their orientation, normalizes dates only for confirmed LINE downloads, rotates LINE media conservatively, never deletes media, and produces a visual HTML report.
 - `process-development-prs`: Processes a project's development PR queue with worktree isolation, review, verification, and conditional integration.
-- `product-overview-syncer`: Conservatively syncs an existing product or architecture overview Markdown document with the current codebase reality.
+- `product-overview-syncer`: Audits an existing product or architecture overview against current code and applies requested corrections.
 - `refine-development-changes`: Inspects and actively improves selected commits and working changes against applicable development rules and intended behavior, through necessary reimplementation and verification.
 - `release-risk-analyzer`: Reviews the next candidate against a public release, prioritizing primary-data risk in a readable HTML report with short diffs for important hard-to-change contracts.
 - `repo-agent-contract-maintainer`: Maintains concise, clone-ready repository `AGENTS.md` contracts and routes longer guidance to the correct durable layer.
