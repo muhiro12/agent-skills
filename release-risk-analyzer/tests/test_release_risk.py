@@ -72,6 +72,84 @@ class ReleaseRiskBehaviorTests(unittest.TestCase):
         return ("buildSettings = {\n" + f"MARKETING_VERSION = {version};\nCURRENT_PROJECT_VERSION = {build};\n"
                 + f"PRODUCT_BUNDLE_IDENTIFIER = {bundle};\nIPHONEOS_DEPLOYMENT_TARGET = {minimum};\n" + "};\n")
 
+    def modern_project(self, **changes):
+        settings = dict(PRODUCT_BUNDLE_IDENTIFIER="com.example.app", IPHONEOS_DEPLOYMENT_TARGET="17.0",
+                        MARKETING_VERSION="1.0", CURRENT_PROJECT_VERSION="1")
+        settings.update(changes)
+        return json.dumps({"targets": [{"build-settings": settings}],
+                           "url": "https://example.invalid/a,] /* text */"}, indent=2).replace(
+                               '"targets":', '// Targets\n  "targets":').replace('"1"\n', '"1",\n')
+
+    def test_modern_project_scores_independent_settings_and_retains_original_patch(self):
+        path = "Apps/App.xcodeproj/project.xcproj"
+        self.write(path, self.modern_project())
+        self.commit("public")
+        cases = [
+            (dict(PRODUCT_BUNDLE_IDENTIFIER="com.example.other"), 55, {"external-identity-config": 55}),
+            (dict(IPHONEOS_DEPLOYMENT_TARGET="18.0"), 35, {"packaging": 35}),
+            (dict(CURRENT_PROJECT_VERSION="2", MARKETING_VERSION="2.0"), 0, {"release-metadata": 0}),
+            (dict(PRODUCT_BUNDLE_IDENTIFIER="com.example.other", XROS_DEPLOYMENT_TARGET="2.0",
+                  CURRENT_PROJECT_VERSION="3"), 56,
+             {"external-identity-config": 55, "packaging": 35, "release-metadata": 0}),
+        ]
+        for changes, score, categories in cases:
+            with self.subTest(changes=changes):
+                self.write(path, self.modern_project(**changes))
+                self.commit()
+                report = self.report()
+                self.assertEqual(report["risk_score"], score)
+                self.assertEqual({item["category"]: item["score"] for item in report["score_breakdown"]},
+                                 categories)
+                if "PRODUCT_BUNDLE_IDENTIFIER" in changes:
+                    identity = next(item for item in report["awareness_items"]
+                                    if item["category"] == "external-identity-config")
+                    self.assertIn("identity-fixed", identity["contract_classes"])
+                    self.assertIn("old: com.example.app", identity["contract_values"])
+                    self.assertIn("new: com.example.other", identity["contract_values"])
+                    self.assertTrue(any('"PRODUCT_BUNDLE_IDENTIFIER": "com.example.other"' in line
+                                        for snippet in report["risk_diff_snippets"] for line in snippet["lines"]))
+
+    def test_only_the_changed_target_contributes_identity_evidence(self):
+        path = "App.xcodeproj/project.xcproj"
+
+        def project(identifier):
+            return json.dumps({"targets": [
+                {"build-settings": {"PRODUCT_BUNDLE_IDENTIFIER": "com.example.unchanged"}},
+                {"build-settings": {"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]": identifier}},
+            ]})
+
+        self.write(path, project("com.example.old"))
+        self.commit("public")
+        self.write(path, project("com.example.new"))
+        self.commit()
+        report = self.report()
+        self.assertEqual(report["risk_score"], 55)
+        identity = next(item for item in report["awareness_items"] if item["category"] == "external-identity-config")
+        self.assertEqual(identity["contract_values"], ["old: com.example.old", "new: com.example.new"])
+
+    def test_unreadable_project_is_not_treated_as_an_ordinary_version_bump(self):
+        path = "App.xcodeproj/project.xcproj"
+        self.write(path, self.modern_project())
+        self.commit("public")
+        self.write(path, self.modern_project().replace('"CURRENT_PROJECT_VERSION": "1"',
+                                                     '"CURRENT_PROJECT_VERSION": "2", "CURRENT_PROJECT_VERSION": "3"'))
+        self.commit()
+        self.assertGreater(self.report()["risk_score"], 0)
+
+    def test_modern_project_compact_version_change_still_checks_consumers(self):
+        path = "App.xcodeproj/project.xcproj"
+        self.write("App/Migration.swift", 'let version = info["CFBundleVersion"]\n')
+        self.write(path, self.modern_project())
+        self.commit("public")
+        self.write(path, self.modern_project().replace("  ", "    "))
+        self.commit()
+        self.assertEqual(self.report()["risk_score"], 0)
+        self.write(path, self.modern_project(CURRENT_PROJECT_VERSION="2").replace("// Targets", "").replace("\n", ""))
+        self.commit()
+        report = self.report()
+        self.assertEqual(report["risk_score"], 40)
+        self.assertEqual({item["category"] for item in report["awareness_items"]}, {"release-metadata"})
+
     def test_version_only_is_zero_and_read_only_with_dirty_worktree(self):
         self.write("App.xcodeproj/project.pbxproj", self.project())
         self.commit("public")

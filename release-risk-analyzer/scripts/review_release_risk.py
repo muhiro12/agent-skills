@@ -59,6 +59,7 @@ BUILTIN_RULES = [
         "mode": "any",
         "paths": [
             "**/*.xcodeproj/project.pbxproj",
+            "**/*.xcodeproj/project.xcproj",
             "**/Info.plist",
             "**/*.entitlements",
             "**/*.xcconfig",
@@ -130,6 +131,7 @@ BUILTIN_RULES = [
             "Dockerfile*",
             "docker/**",
             "**/*.xcodeproj/project.pbxproj",
+            "**/*.xcodeproj/project.xcproj",
             "Package.swift",
             "Package.resolved",
             "**/Package.resolved",
@@ -589,6 +591,63 @@ def get_files(repo: Path, base_ref: str, head_ref: str) -> list[FileChange]:
     return files
 
 
+def project_fields(source: str) -> dict[tuple, object]:
+    # Xcode permits comments and trailing commas. Preserve those sequences in strings.
+    string = r'"(?:\\.|[^"\\])*"'
+    source = re.sub(string + r'|//[^\r\n]*|/\*.*?\*/',
+                    lambda match: match[0] if match[0].startswith('"') else " ", source, flags=re.DOTALL)
+    source = re.sub(string + r'|,(?=\s*[\]}])', lambda match: "" if match[0] == "," else match[0], source)
+
+    def unique_keys(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("Ambiguous duplicate project keys")
+        return result
+
+    document = json.loads(source, object_pairs_hook=unique_keys)
+    if not isinstance(document, dict):
+        raise ValueError("Expected an Xcode project object")
+
+    fields = {}
+
+    def visit(path, value):
+        if isinstance(value, dict) and value:
+            for key, child in value.items():
+                visit((*path, key), child)
+        elif isinstance(value, list) and value:
+            for index, child in enumerate(value):
+                visit((*path, index), child)
+        else:
+            fields[path] = value
+
+    visit((), document)
+    return fields
+
+
+def project_diff(old: str, new: str, patch: DiffLines) -> DiffLines:
+    try:
+        before, after = project_fields(old), project_fields(new)
+    except ValueError:
+        # Unknown syntax must retain the raw change for the project path rules.
+        return patch
+
+    def assignments(fields, other):
+        lines = []
+        # Compare by complete path first so unchanged targets never enter the diff.
+        for path, value in fields.items():
+            if path in other and type(other[path]) is type(value) and other[path] == value:
+                continue
+            key = str(path[-1]) if path else "project"
+            # SDK-specific settings use the same build setting name with a selector.
+            key = re.sub(r"(?<=\w)(?:\[[^\]]+\])+$", "", key)
+            literal = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+            lines.append(f"{key} = {literal};")
+        return lines
+
+    # Only the detectors use normalized settings. Display the original Git hunks.
+    return DiffLines(assignments(after, before), assignments(before, after), patch.changed)
+
+
 def get_diff_lines(repo: Path, base_ref: str, head_ref: str, files: list[FileChange]) -> dict[str, DiffLines]:
     diffs: dict[str, DiffLines] = {}
     for file in files:
@@ -620,7 +679,12 @@ def get_diff_lines(repo: Path, base_ref: str, head_ref: str, files: list[FileCha
             if line.startswith("-"):
                 changed.append(line)
                 removed.append(line[1:])
-        diffs[file.path] = DiffLines(added=added, removed=removed, changed=changed)
+        diff = DiffLines(added=added, removed=removed, changed=changed)
+        if file.path.endswith(".xcproj") and (file.old_path or file.path).endswith(".xcproj"):
+            old = read_file(repo, file.old_path or file.path, base_ref) if file.status != "A" else "{}"
+            new = read_file(repo, file.path, head_ref) if file.status != "D" else "{}"
+            diff = project_diff(old, new, diff)
+        diffs[file.path] = diff
     return diffs
 
 
@@ -756,10 +820,12 @@ def nonrisk_reason(repo: Path, file: FileChange, diff: DiffLines, base: str, hea
                 return "format-equivalent"
         except (ValueError, plistlib.InvalidFileException, OverflowError):
             pass
+    elif file.path.endswith(".xcproj") and old and new and not diff.added and not diff.removed:
+        return "format-equivalent"
     elif file.path.endswith((".pbxproj", ".xcconfig")) and old and new and tokens(old) == tokens(new):
         return "format-equivalent"
     lines = changed_source(diff)
-    if file.path.endswith((".pbxproj", ".xcconfig")) and lines and all(VERSION_ASSIGNMENT.fullmatch(line) for line in lines):
+    if file.path.endswith((".pbxproj", ".xcproj", ".xcconfig")) and lines and all(VERSION_ASSIGNMENT.fullmatch(line) for line in lines):
         return "release-metadata"
     if matches_any(file.path, PERSISTENT_SETTINGS_PATTERNS) or re.search(r'\benum\s+\w+\s*:\s*(?:String|U?Int\d*)\b', old):
         before, after = raw_cases(old), raw_cases(new)
@@ -879,7 +945,7 @@ def build_awareness_items(repo: Path, files: list[FileChange], diffs: dict[str, 
 def detect_external_identity_config_findings(repo: Path, files: list[FileChange], diffs: dict[str, DiffLines], base: str, head: str) -> list[ReviewFinding]:
     findings: list[ReviewFinding] = []
     for file in files:
-        if not (file.path.endswith((".entitlements", "Info.plist", "project.pbxproj", ".xcconfig", ".storekit", "project.yml", "project.yaml")) or "/StoreKit/" in file.path):
+        if not (file.path.endswith((".entitlements", "Info.plist", "project.pbxproj", "project.xcproj", ".xcconfig", ".storekit", "project.yml", "project.yaml")) or "/StoreKit/" in file.path):
             continue
         diff = diffs.get(file.path, DiffLines([], []))
         before, after = config_contract_values(repo, file, diff, base, head)
@@ -1002,7 +1068,7 @@ def detect_operation_findings(files: list[FileChange], diffs: dict[str, DiffLine
                 advice="発火条件と利用者範囲、原store/sidecar保持、復旧手段を確認する。",
                 files=[file.path], evidence=[line.strip() for line in crash], risk_id=f"crash:{file.path}", covered_lines=crash,
             ))
-        minimum_os = [line for line in changed_source(diff) if re.search(r'\b(?:IPHONEOS|MACOSX|WATCHOS|TVOS)_DEPLOYMENT_TARGET\s*=', line)]
+        minimum_os = [line for line in changed_source(diff) if re.search(r'\b(?:IPHONEOS|MACOSX|WATCHOS|TVOS|XROS)_DEPLOYMENT_TARGET\s*=', line)]
         if minimum_os:
             findings.append(ReviewFinding(
                 title="最小OS変更候補", severity="medium", category="packaging", score=35,
@@ -1049,7 +1115,7 @@ def build_review_findings(repo: Path, files: list[FileChange], diff_by_file: dic
     ]
     for file in files:
         lines = [line for line in changed_source(diff_by_file.get(file.path, DiffLines([], []))) if VERSION_ASSIGNMENT.fullmatch(line)]
-        if file.path.endswith((".pbxproj", ".xcconfig")) and lines:
+        if file.path.endswith((".pbxproj", ".xcproj", ".xcconfig")) and lines:
             findings.append(ReviewFinding(
                 title="通常のrelease metadata", severity="none", category="release-metadata", score=0,
                 reason="通常の版番号代入には契約加点しない。同じファイルの別変更は免除しない。",
