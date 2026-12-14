@@ -1,6 +1,6 @@
 ---
 name: xcode-ui-smoke-auditor
-description: Inspect a running Apple app in Simulator, capture reviewable screenshots, and audit reachable screens or release flows. Track coverage and restore Xcode state; use xcode-preview-auditor for SwiftUI Preview captures.
+description: Smoke-test a running Apple app in Simulator and audit screenshots, navigation and flow coverage.
 ---
 
 # Xcode UI Smoke Auditor
@@ -20,7 +20,7 @@ replacement for package tests, builds, or real-device checks.
 - **Gallery:** explicit broad inspection or a navigation/layout foundation review;
   inventory discovered screens and capture safe, reachable representatives.
 
-Read repository `AGENTS.md`, affected code/diff, schemes, routes, launch arguments,
+Read applicable repository guidance, affected code, schemes, routes, launch arguments,
 and existing safe fixtures. Do not invent a comparison base or claim every screen
 was discovered. Identify supported device families and companion targets before
 promising coverage. Keep each relevant target as audited, skipped, or a gap with

@@ -1,6 +1,6 @@
 ---
 name: mh-issue-workflow
-description: "Apply the owner's GitHub Issue and Project workflow across repositories, including non-development requests. Use for requested Issue operations, linked work lifecycle updates, Project association, and resumption inventories; implementation planning belongs to issue-implementation-planner."
+description: Manage the owner's GitHub Issues, Project associations, linked work status and resumption inventories.
 ---
 
 # MH Issue Workflow

@@ -1,12 +1,12 @@
 ---
 name: respect-incomes-architecture
-description: Compare the current repository's architecture with a resolved read-only Incomes checkout when that comparison is requested or materially useful. Preserve app-local behavior and avoid copying incidental tooling or product complexity.
+description: Compare a target repository with Incomes as a read-only architectural reference when relevant.
 ---
 
 # Respect Incomes Architecture
 
 Compare the current repository with Incomes only for the architectural or
-workflow question at hand. Inspect the target's code and `AGENTS.md` first.
+workflow question at hand. Start with the target's code, README and applicable instructions.
 The current repository is the only writable target; reference checkouts stay
 read-only. A comparison request alone does not authorize implementation.
 

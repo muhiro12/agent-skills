@@ -1,6 +1,6 @@
 ---
 name: swiftdata-schema-auditor
-description: "Inspect SwiftData entities, stored properties, relationships, and migration hotspots. Use for a read-only schema inventory or design explanation; use swiftdata-dev for implementation and persistence failures."
+description: Inspect SwiftData entities, relationships and migration risks for a read-only schema review.
 ---
 
 # SwiftData Schema Auditor

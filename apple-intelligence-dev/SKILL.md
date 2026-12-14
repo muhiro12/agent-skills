@@ -1,6 +1,6 @@
 ---
 name: apple-intelligence-dev
-description: Build, modernize, and debug Apple Intelligence features using Foundation Models, Image Playground, and related system integrations. Use for model selection, prompts, structured generation, tool calling, request lifecycle, availability, and evaluation; not for general app architecture or custom model training.
+description: Build, debug or evaluate Apple Intelligence features with Foundation Models or Image Playground.
 ---
 
 # Apple Intelligence Development

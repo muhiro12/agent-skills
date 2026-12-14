@@ -1,6 +1,6 @@
 ---
 name: swift-code-guardian
-description: Create, review, or fix Swift APIs, concurrency, ownership, type modeling, and package boundaries using official Swift guidance. Focus on substantive correctness and clarity decisions.
+description: Review or improve Swift API design, concurrency, ownership, types and package boundaries.
 ---
 
 # Swift Code Guardian

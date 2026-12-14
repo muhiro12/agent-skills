@@ -1,6 +1,6 @@
 ---
 name: organize-photos-for-line-sharing
-description: "Apply the owner's monthly Apple Photos workflow for outbound LINE sharing, including source-specific date and orientation policies, exact album verification, and visual reporting without deleting media."
+description: Organize monthly Apple Photos albums for LINE sharing with source-aware corrections and visual review.
 ---
 
 # Organize Photos for LINE Sharing

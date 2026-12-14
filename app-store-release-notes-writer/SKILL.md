@@ -1,6 +1,6 @@
 ---
 name: app-store-release-notes-writer
-description: Write iOS App Store "What's New" text for each supported app language from git history and localization settings. Use when asked to draft, update, summarize, localize, or style release notes for App Store Connect, especially for "What's New in This Version" text.
+description: Draft or localize App Store What's New text from Git history and supported app languages.
 ---
 
 # App Store Release Notes Writer

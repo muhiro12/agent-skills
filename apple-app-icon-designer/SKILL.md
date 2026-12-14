@@ -1,6 +1,6 @@
 ---
 name: apple-app-icon-designer
-description: Design or refresh Apple app icons, from motif and palette ideas to editable Keynote artwork, separate layers, or a verified Icon Composer document. Use for app identity and Liquid Glass app icons.
+description: Design Apple app icons and build editable Keynote layers or Liquid Glass Icon Composer documents.
 ---
 
 # Apple App Icon Designer

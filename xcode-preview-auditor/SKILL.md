@@ -1,6 +1,6 @@
 ---
 name: xcode-preview-auditor
-description: Capture and review SwiftUI Preview screens with explicit per-preview coverage and blocker ownership. Prefer screen-level previews and preserve failures when using a faithful live-app fallback.
+description: Capture and audit SwiftUI Previews with per-screen evidence and failure tracking.
 ---
 
 # Xcode Preview Auditor

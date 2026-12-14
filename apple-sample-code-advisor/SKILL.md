@@ -1,6 +1,6 @@
 ---
 name: apple-sample-code-advisor
-description: "Find and inspect official Apple sample projects when they clarify unfamiliar framework integration, lifecycle, entitlements, or data flow. Manage an on-demand local sample cache; skip routine edits that need no sample evidence."
+description: Find and inspect official Apple sample projects for unfamiliar framework or lifecycle integration.
 ---
 
 # Apple Sample Code Advisor

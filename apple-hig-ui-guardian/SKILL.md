@@ -1,6 +1,6 @@
 ---
 name: apple-hig-ui-guardian
-description: Create, review, or fix Apple UI decisions about navigation, native controls, accessibility, and platform adaptation using current HIG. Keep product intent and review only relevant surfaces.
+description: Apply Apple's HIG to UI design, navigation, accessibility and platform adaptation.
 ---
 
 # Apple HIG UI Guardian

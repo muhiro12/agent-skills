@@ -1,6 +1,6 @@
 ---
 name: issue-implementation-planner
-description: Turn existing repository issues into concrete implementation plans grounded in current code. Use for issue planning, dependency ordering, acceptance criteria, or an implementer handoff; posting plans requires a request to publish them.
+description: Plan implementation of existing issues from code, dependencies and acceptance criteria.
 ---
 
 # Issue Implementation Planner

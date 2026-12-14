@@ -1,6 +1,6 @@
 ---
 name: track-personal-principles
-description: Consult and automatically maintain personal operating judgment expressed by the user for values, communication, and work/life decisions. Exclude technical developer rules, raw conversations, and inferred psychology.
+description: Consult and maintain the user's expressed personal values and communication or life preferences.
 ---
 
 # Track Personal Principles

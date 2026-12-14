@@ -1,6 +1,6 @@
 ---
 name: skills-batch-auditor
-description: Review or maintain a custom skill portfolio against current usage, repository contracts, and available tools. Fix deterministic drift or recommend concrete simplification, additions, merges, and retirement.
+description: Audit or maintain custom skills for drift, duplication, usability and fit with current tools.
 ---
 
 # Skills Batch Auditor

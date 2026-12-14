@@ -1,6 +1,6 @@
 ---
 name: product-overview-syncer
-description: Maintain product overview documentation by conservatively synchronizing an existing overview Markdown file with current code reality. Use when asked to update, refresh, audit, or sync an existing product or architecture overview after code changes in services, app surfaces, app intents, widgets, or capabilities.
+description: Audit or update an existing product or architecture overview against current code.
 ---
 
 # Product Overview Syncer

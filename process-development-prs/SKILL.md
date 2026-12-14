@@ -1,6 +1,6 @@
 ---
 name: process-development-prs
-description: Process an authorized local project's queue of development pull requests. Use for scheduled or manual PR intake, refinement, verification and conditional integration into the development branch.
+description: Review, refine and conditionally integrate authorized development PR queues, manually or on schedule.
 ---
 
 # Process development pull requests

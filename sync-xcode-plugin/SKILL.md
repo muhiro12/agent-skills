@@ -1,6 +1,6 @@
 ---
 name: sync-xcode-plugin
-description: "Refresh Apple's official Xcode integration plugin for Codex from the newest installed Xcode. Use to install or update Apple-provided guidance without rewriting individual skills."
+description: Install or refresh Apple's official Codex integration plugin from the newest installed Xcode.
 ---
 
 # Sync Xcode Plugin

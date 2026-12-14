@@ -1,20 +1,13 @@
 ---
 name: apple-ios-dev-flow
-description: "Orchestrate Apple app and Swift package work using the owner's development principles, MH Swift style, and selected reference architecture. Use for implementation in that personal workflow; use a general specialist for an independent focused audit."
+description: Implement Apple app and Swift package changes using the owner's development and review workflow.
 ---
 
 # Apple iOS Dev Flow
 
-This is an owner-specific orchestration skill. It combines personal development
-judgment with reusable platform specialists; general specialists must not depend
-on it. Carry this workflow to another environment by installing its selected
-skills and providing the relevant personal records and reference checkouts.
-Resolve them from the active skill inventory and explicit paths, not this
-machine's layout. Missing context must be reported rather than invented.
-
-Start with the affected code, diagnostics, tests, worktree changes, and the
-repository README and applicable contracts. Preserve unrelated work and keep
-repository artifacts in the required language.
+Start with the affected code, tests, diagnostics, worktree and repository
+contract. Resolve personal guidance and reference checkouts from the current
+inventory or explicit paths. Report material gaps.
 
 ## Choose Guidance for the Actual Decision
 
@@ -57,16 +50,13 @@ completion with evidence.
 | Schema, release risk, release notes | The corresponding focused skill when that is the requested work |
 | App Intents, SwiftUI performance, leaks, browser mirroring | A matching installed specialist with the required runtime capabilities |
 
-A plugin's guidance-only skill can remain useful without its execution MCP.
-Check dependencies for the selected workflow, rather than rejecting an entire
-plugin because one unrelated namespace is absent. Never invent unavailable
-APIs or install extra tooling merely because a skill mentions it.
+Check tool dependencies only for the selected work. Guidance may still be
+useful without its execution tools.
 
-Use `respect-incomes-architecture` to resolve and compare Incomes as a read-only
-reference when relevant; use another explicitly selected reference when requested.
-Perform that comparison only when current repository evidence and official guidance do not settle a concrete comparison.
-Do not turn app-local product behavior into a shared dependency merely to align
-repositories. Weigh change cost, tests, release coupling, and demonstrated reuse.
+Compare Incomes read-only via `respect-incomes-architecture` when requested or
+when local evidence and official guidance leave a concrete question open.
+Respect another requested reference. Require demonstrated reuse before sharing
+product behavior across repositories.
 
 ## Implement and Verify
 
@@ -151,10 +141,6 @@ for review or resumption. In the private handoff, identify retained paths,
 their next use and when the receiving task can release them. If ownership or
 continued use is unclear, leave the directory in place.
 
-## Report
-
-State what changed, the material decision, checks that actually completed, and
-remaining limitations. Link reviewable artifacts when useful. Preserve the
-user's requested scope through verification instead of ending after an arbitrary
-number of steps. Follow `track-developer-principles` for recording reusable
-judgment expressed by the user, honoring read-only, no-record, and host constraints.
+Report changes, material decisions, completed checks and limits. Apply
+`track-developer-principles` to reusable user judgment within host policy,
+including read-only and no-record constraints.

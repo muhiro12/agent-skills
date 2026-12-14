@@ -1,6 +1,6 @@
 ---
 name: release-risk-analyzer
-description: "Review release risk from a public release to the next candidate. Prioritize primary-data loss, deliver a readable HTML report, and supplement the risk judgment with important hard-to-change contracts and short source diffs. Review only; no fixes or release operations."
+description: Compare a release candidate with the public release for data loss and compatibility risks. Produce a read-only HTML review.
 ---
 
 # Release Risk Analyzer

@@ -1,6 +1,6 @@
 ---
 name: verify-contract-maintainer
-description: "Create, audit, or maintain repository verification contracts. Use when defining first-pass Apple build/test evidence, aligning AGENTS.md with real checks, or repairing verification scripts and hooks; use ci-verify-and-summarize to run an existing contract."
+description: Define, audit or repair repository verification contracts, checks and hooks.
 ---
 
 # Verify Contract Maintainer
@@ -19,8 +19,8 @@ intentional conventions. A missing preferred filename is not a defect.
 - **Maintain:** repair the selected gaps with compatible, scoped changes. Do not
   redesign an existing workflow merely because another repository differs.
 
-Read `AGENTS.md`, project/package manifests, CI configuration, documented commands,
-and relevant hooks. Apply workflow constraints supplied by the request and
+Read the README, applicable instructions, manifests, CI configuration and
+relevant hooks. Apply workflow constraints supplied by the request and
 applicable contracts; do not require a personal principle archive. Ordinary
 feature work does not require creating a verification system.
 

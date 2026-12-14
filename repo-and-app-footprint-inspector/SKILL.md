@@ -1,6 +1,6 @@
 ---
 name: repo-and-app-footprint-inspector
-description: "Measure repository or app source footprint and diagnose concentration, maintenance burden, and test-surface signals. Use for size or structural-health questions; remains read-only and does not measure binaries by default."
+description: Measure repository or app source size, concentration and test coverage signals in a read-only audit.
 ---
 
 # Repo And App Footprint Inspector

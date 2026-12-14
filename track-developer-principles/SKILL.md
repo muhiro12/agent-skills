@@ -1,6 +1,6 @@
 ---
 name: track-developer-principles
-description: Consult and automatically maintain durable developer judgment expressed by the user for product, architecture, Swift, and workflow decisions. Keep active principles, provisional signals, and raw history distinct.
+description: Consult and maintain the user's expressed developer judgment on products, architecture, code and workflow.
 ---
 
 # Track Developer Principles

@@ -1,6 +1,6 @@
 ---
 name: swiftdata-dev
-description: Design, implement, and debug SwiftData using Apple guidance and evidence-scoped issue reports. Use for models, relationships, migrations, ModelContext isolation, queries, CloudKit integration, or persistence failures. For a read-only schema inventory, prefer swiftdata-schema-auditor when available.
+description: Implement or troubleshoot SwiftData persistence, migrations, isolation, queries and CloudKit sync.
 ---
 
 # SwiftData Development

@@ -1,6 +1,6 @@
 ---
 name: app-store-release-preparer
-description: Prepare an App Store release with Apogee by creating or reusing the version, entering localized What's New, and updating descriptions and screenshots when warranted. Use for Store resource preparation; submission and publication require their own task scope.
+description: Prepare and verify App Store versions, metadata and screenshots with Apogee. Submission needs separate scope.
 ---
 
 # App Store Release Preparer

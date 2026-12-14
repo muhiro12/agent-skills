@@ -1,6 +1,6 @@
 ---
 name: repo-momentum-driver
-description: Choose and complete evidence-backed next work when the user asks to continue developing a repository without specifying the next task. Preserve an existing objective and follow the user's requested scope.
+description: Choose evidence-backed next work for an open-ended repository continuation request.
 ---
 
 # Repo Momentum Driver

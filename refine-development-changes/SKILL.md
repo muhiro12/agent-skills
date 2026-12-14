@@ -1,6 +1,6 @@
 ---
 name: refine-development-changes
-description: "Inspect and actively improve existing commits and working-tree changes against applicable development rules and intended behavior. Use when asked to audit changes against AGENTS.md, skills, or developer principles, or to finish existing work through refactoring, reimplementation, and verification; honor review-only requests."
+description: Review and improve selected commits or working changes against intended behavior and repository rules. Honor review-only scope.
 ---
 
 # Refine Development Changes

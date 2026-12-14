@@ -1,6 +1,6 @@
 ---
 name: repo-agent-contract-maintainer
-description: "Maintain concise, clone-ready repository instructions and optional AGENTS.md contracts. Use to align repository instructions or place policy in the right layer: repository rules, architecture docs, skills, issues, or private principles."
+description: Maintain repository guidance and optional AGENTS.md files. Route policy to the appropriate docs or skills.
 ---
 
 # Repo Agent Contract Maintainer

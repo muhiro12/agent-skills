@@ -1,6 +1,6 @@
 ---
 name: repo-consistency-refiner
-description: "Audit structural, architectural, workflow, and documentation consistency within one repository. Use to identify evidence-backed drift and optionally apply requested low-risk refinements."
+description: Audit one repository for structural, workflow and documentation drift. Apply requested low-risk fixes.
 ---
 
 # Repo Consistency Refiner

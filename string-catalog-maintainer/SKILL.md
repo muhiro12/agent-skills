@@ -1,6 +1,6 @@
 ---
 name: string-catalog-maintainer
-description: "Review changed Apple UI copy for missing localization and audit or repair Xcode string catalogs (.xcstrings). Use for lookup checks, locale coverage, stale-key cleanup, and validated translation patches."
+description: Check Apple UI text localization and audit or repair Xcode string catalogs (.xcstrings).
 ---
 
 # String Catalog Maintainer

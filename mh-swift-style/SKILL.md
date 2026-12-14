@@ -1,123 +1,23 @@
 ---
 name: mh-swift-style
-description: "Apply MH local Swift naming, initializer, and control-flow style in the owner's Apple repositories. Use for Swift edits and reviews while preserving compiler correctness, official guidance, and repository rules."
+description: Apply MH naming, initializer and control-flow preferences when editing or reviewing Swift.
 ---
 
 # MH Swift Style
 
-## Overview
+Apply these preferences to touched Swift code in MH repositories. Follow current
+user instructions, compiler requirements, Swift semantics, SwiftLint, the
+repository's README and applicable conventions. Defer to official Swift guidance
+for clarity, safety and API usability. Use `swift-code-guardian` for substantive
+API, concurrency or package decisions.
 
-Use this skill as the local style layer for Swift work in Hiromu/MH
-repositories. These preferences are strong local standards, not casual
-suggestions, but they do not override compiler correctness, official Swift
-guidance, repository architecture, SwiftLint, or explicit user instructions.
+- Use complete names such as `result`, `image` and `button`. Keep established
+  domain abbreviations.
+- Prefer `.init(...)` when the type is explicit. Spell out the type to clarify
+  overloads, complex generics or a strong local pattern.
+- Use multiline control flow and trailing closures, including early returns.
+  Keep tiny shorthand expressions only where idiomatic locally and clear.
 
-## Source Order
-
-Apply style decisions in this order:
-
-1. Explicit current user instructions.
-2. Compiler correctness, Swift language semantics, and SwiftLint.
-3. Repository `AGENTS.md`, architecture documents, and existing source style.
-4. Official Swift guidance and `$swift-code-guardian` when the task involves
-   API shape, public/reusable code, concurrency, type modeling, or package
-   boundaries.
-5. The MH local style preferences below.
-
-If this skill conflicts with official Swift clarity, safety, concurrency
-correctness, public API usability, or a repository-local rule, name the conflict
-and follow the stronger source.
-
-## Core Preferences
-
-### Prefer Clear Names
-
-Use clear, complete names for local variables, properties, functions, and
-types. Avoid abbreviated names unless the abbreviation is a well-established
-Swift or domain term already used in the repository.
-
-Prefer:
-
-- `result`
-- `image`
-- `button`
-
-Avoid:
-
-- `res`
-- `img`
-- `btn`
-
-### Prefer `.init(...)` When the Type Is Explicit
-
-Use `.init(...)` when the return type or assigned type is already explicit and
-the initializer call remains clear.
-
-Prefer:
-
-```swift
-var user: User {
-    .init(name: "Alice")
-}
-```
-
-Avoid:
-
-```swift
-var user: User {
-    User(name: "Alice")
-}
-```
-
-Do not force `.init(...)` when the explicit type name improves readability,
-disambiguates overloads, clarifies a complex generic, or matches a strong
-nearby repository pattern.
-
-### Prefer Multiline Control Flow
-
-Do not use single-line bodies for control-flow statements or trailing closures
-in repository code. Keep early returns, `if`, `guard`, `switch`, loops, and
-closure bodies readable on multiple lines.
-
-Prefer:
-
-```swift
-guard let currentUser else {
-    return
-}
-
-if isDebugMode {
-    logger.debug("Entering debug state")
-}
-
-tasks.filter { task in
-    task.isCompleted
-}
-```
-
-Avoid:
-
-```swift
-guard let currentUser else { return }
-if isDebugMode { logger.debug("Entering debug state") }
-tasks.filter { $0.isCompleted }
-```
-
-Exception: follow standard Swift shorthand for tiny expression closures only
-when it is already the local pattern and does not reduce clarity.
-
-## Usage
-
-- Use this skill after reading the affected repository code so style choices
-  follow the local source, not a generic template.
-- Apply these preferences during creation and cleanup, not only after review.
-- Prefer fixing style drift in touched code when it is local and low risk.
-- Avoid broad style-only rewrites outside the current task scope.
-- If the repository has a formatter or SwiftLint autofix command, run it before
-  final verification when Swift files were edited.
-
-## Output
-
-When this skill materially affects a change or review, mention the style choice
-briefly, especially when choosing not to apply a preference because
-a stronger source overrides it.
+Run the repository's formatter or SwiftLint autofix before final verification
+when applicable. Limit cleanup to the requested scope. Explain material style
+choices, especially conflicts resolved in favor of a stronger requirement.
