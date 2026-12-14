@@ -98,9 +98,9 @@ English, action-focused, and usable from a fresh clone.
 - `apple-app-icon-designer`: Develops app icon concepts, editable Keynote layers, and Liquid Glass icons in Icon Composer.
 - `apple-hig-ui-guardian`: Audits and repairs Apple-platform UI work against Apple's Human Interface Guidelines.
 - `apple-intelligence-dev`: Builds and evaluates Apple Intelligence features with current Apple guidance, grounded generation, lifecycle safety, and platform-specific evidence.
-- `apple-ios-dev-flow`: Orchestrates the owner's Apple development workflow using personal principles, MH Swift style, reference architecture, and reusable platform specialists.
+- `apple-ios-dev-flow`: Orchestrates Apple development with specialist review and verification using applicable personal guidance and optional reference checkouts.
 - `apple-sample-code-advisor`: Finds and applies Apple Developer sample code as official implementation guidance for Apple-platform work.
-- `ci-verify-and-summarize`: Runs the repository's standard verify flow, reviews only the newest CI run artifacts, and reports verification evidence and gaps from the current diff.
+- `ci-verify-and-summarize`: Runs documented shell or native checks, reviews the current diff and distinguishes current evidence from older CI output.
 - `context-capture`: On explicit `$context-capture` invocation, saves user-provided material as near-raw local Markdown evidence.
 - `context-consult`: On explicit `$context-consult` invocation, searches local context archives and returns cited context packs.
 - `coordinate-codex-claude`: Explicitly coordinates Claude implementation and return handoffs, applies `refine-development-changes` before acceptance, and owns optional Claude adapter guidance.
@@ -117,7 +117,7 @@ English, action-focused, and usable from a fresh clone.
 - `repo-and-app-footprint-inspector`: Diagnoses repository and app size, concentration, maintenance burden, and structural hotspots without modifying source code.
 - `repo-consistency-refiner`: Audits one repository at a time for structural, architectural, workflow, and documentation drift, then proposes low-risk refinements.
 - `repo-momentum-driver`: Continues the agreed repository objective or chooses bounded next work backed by current evidence.
-- `respect-incomes-architecture`: Resolves a local Incomes checkout and uses it as a read-only architectural reference for repository and tooling alignment.
+- `respect-incomes-architecture`: Compares architecture and design intent with a local Incomes checkout and its relevant history, read-only.
 - `skills-batch-auditor`: Reviews custom skills against current usage and tools, fixes deterministic drift, and applies portfolio changes when authorized.
 - `string-catalog-maintainer`: Audits and repairs Xcode string catalogs such as `Localizable.xcstrings` and related localization assets.
 - `swift-code-guardian`: Audits and repairs Swift code against official Swift guidance, API design conventions, and concurrency safety expectations.

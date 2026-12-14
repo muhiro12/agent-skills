@@ -28,8 +28,10 @@ available platform guidance when Apple evidence selection needs clarification.
 A retained static-rule script is only one part of a mixed contract.
 For project-format migration or format-dependent checks, read
 [Xcode project-format verification](references/xcode-project-format.md).
-For Simulator runtime checks, follow [device-session ownership](../xcode-ui-smoke-auditor/references/device-session-ownership.md);
-build-only checks do not need an interaction session.
+For Simulator interaction, follow current device guidance and any installed
+`xcode-ui-smoke-auditor` ownership rules. Confirm the assigned target, serialize
+shared access and close only sessions you opened, including after errors.
+Build-only checks need no interaction session.
 
 For long-running checks, prefer completion notifications or 30-60 second waits
 within host/tool limits. Do not poll unchanged status every second or repeatedly

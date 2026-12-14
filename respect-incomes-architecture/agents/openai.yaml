@@ -1,4 +1,4 @@
 interface:
   display_name: "Respect Incomes Architecture"
-  short_description: "Align repo architecture with read-only Incomes patterns"
-  default_prompt: "Use $respect-incomes-architecture to compare the relevant current-repository boundary with Incomes as a read-only reference."
+  short_description: "Compare design intent with Incomes read-only"
+  default_prompt: "Use $respect-incomes-architecture to compare the relevant current-repository boundary with Incomes and its relevant history, explaining which choices fit the target."

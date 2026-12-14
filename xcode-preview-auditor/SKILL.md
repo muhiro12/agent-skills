@@ -7,7 +7,7 @@ description: Capture and audit SwiftUI Previews with per-screen evidence and fai
 
 Audit SwiftUI `#Preview` without changing app or preview code unless fixes are
 requested. Prefer screen-level captures and return concise explanations with images
-that the user can inspect. Use `xcode-ui-smoke-auditor` for a live-app audit.
+that the user can inspect. Distinguish Preview coverage from a live-app audit.
 
 ## Discover and Select
 
@@ -63,10 +63,11 @@ or use merely similar screens as substitutes. If fixes are already requested,
 repair a confirmed preview/setup defect in the implementation phase and recapture
 it; the original failure remains part of the evidence. New persistent live-app
 data or destructive setup still needs its own authorized safe path.
-Follow [device-session ownership](../xcode-ui-smoke-auditor/references/device-session-ownership.md)
-and the active live-session input rules. Inspect the screenshot and hierarchy,
-and always end the session. Direct Preview rendering does not require creating
-an interaction session; verify its actual destination separately.
+Use current device guidance for live interaction. If installed, apply
+`xcode-ui-smoke-auditor` device ownership guidance. Use only a confirmed,
+available target. Inspect the screenshot and hierarchy, then close sessions
+you opened even after failure. Leave unrelated sessions intact. Direct Preview
+rendering needs only a confirmed destination, without an interaction session.
 
 A successful fallback can be `captured` in the ledger, but retain the original
 direct Preview failure and label the mechanism. Count direct and fallback captures
@@ -82,7 +83,7 @@ Show each useful capture inline with an absolute path or in a linked gallery.
 Verify the exact report images; blank, wrong-state, or inaccessible images do not
 support coverage. Do not use generative edits or mockups as captured evidence.
 
-Apply relevant `apple-hig-ui-guardian` guidance to screen findings. Separate
+Use Apple HIG for screen findings, with `apple-hig-ui-guardian` if available. Separate
 app-specific UI, shared UI foundation, HIG, fixture/setup, and tooling issues.
 Tie findings to visible evidence and files, citing a specific Apple rule when it
 determines the finding. Do not infer runtime, accessibility, or release acceptance

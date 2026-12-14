@@ -6,8 +6,10 @@ description: Apply Apple's HIG to UI design, navigation, accessibility and platf
 # Apple HIG UI Guardian
 
 Use Apple HIG and official platform documentation as the platform baseline for
-navigation, controls, layout, accessibility, and platform adaptation. Preserve the user's product intent and stronger
-repository evidence; explain an intentional departure when it matters. Keep code and repository artifacts in their required language.
+navigation, controls, layout, accessibility, and platform adaptation. Check the
+standard behavior before copying a widespread workaround. For example, compare
+navigation and title behavior with the native container before overriding it
+in a design system. Explain intentional departures in terms of product needs.
 
 ## Scope the Guidance
 

@@ -6,8 +6,10 @@ description: Review or improve Swift API design, concurrency, ownership, types a
 # Swift Code Guardian
 
 Use official Swift documentation and API Design Guidelines as the platform baseline for
-Swift APIs, concurrency, ownership, type modeling, and package boundaries. Preserve the user's product intent and stronger
-repository evidence; explain an intentional departure when it matters. Keep code and repository artifacts in their required language.
+Swift APIs, concurrency, ownership, type modeling, and package boundaries.
+Check whether the target toolchain still needs an existing workaround. A common
+pattern alone does not establish a language rule. Preserve compatibility and
+explain intentional departures from recommendations in terms of product needs.
 
 ## Scope the Guidance
 

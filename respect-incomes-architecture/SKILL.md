@@ -1,6 +1,6 @@
 ---
 name: respect-incomes-architecture
-description: Compare a target repository with Incomes as a read-only architectural reference when relevant.
+description: Compare architecture or design intent with Incomes using its code and relevant history read-only.
 ---
 
 # Respect Incomes Architecture
@@ -24,12 +24,15 @@ current repository evidence; do not guess another checkout.
 
 ## Compare Intent and Boundaries
 
-Consult the relevant developer-principle domain for judgment-heavy decisions;
-reuse already-read, current guidance. Current user instructions and repository
-constraints override older principles. If they designate a maintained platform
-foundation such as MHPlatform for this concern, resolve that reference from the
-supplied evidence and inspect only relevant files, read-only. Incomes does not
-supersede that source of truth.
+Identify the target's problem before recommending a change. Sharing an example
+from Incomes does not establish that the target has the same problem.
+
+When design intent matters, trace the relevant Incomes decision through nearby
+tests, documentation and focused file history. Distinguish recorded reasoning
+from inference, later refactoring and legacy workarounds. Do not infer personal
+endorsement from authorship. Use applicable developer principles when available.
+For shared behavior, verify the maintained platform contract and target wiring.
+An extracted API may not explain why the app made a particular choice.
 
 Compare only the requested boundaries: app adapters and shared libraries,
 responsibility and naming, repository contracts, documentation, or verification.

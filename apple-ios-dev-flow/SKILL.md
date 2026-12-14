@@ -24,7 +24,7 @@ completion with evidence.
   the app's release baseline.
 - For UI and processing decisions, first check what the OS already supplies.
   If that leaves a concrete gap, try the standard API with its default behavior,
-  then an existing shared capability (MHDesign, MHUI or MHPlatform). Stop at the
+  then a shared capability already available to the target. Stop at the
   first option that meets the product and compatibility requirements. If a gap
   remains, propose a shared enhancement when other apps have the same need or
   keep the behavior local when it belongs to this product.
@@ -53,10 +53,11 @@ completion with evidence.
 Check tool dependencies only for the selected work. Guidance may still be
 useful without its execution tools.
 
-Compare Incomes read-only via `respect-incomes-architecture` when requested or
-when local evidence and official guidance leave a concrete question open.
-Respect another requested reference. Require demonstrated reuse before sharing
-product behavior across repositories.
+Treat an example from another app as a question about this product. Identify
+the local need before proposing adoption. Use a reference selected by the user
+or applicable guidance read-only, with a matching comparison skill if available.
+No sibling checkout is required for ordinary development. Keep an unavailable
+comparison explicit and continue independent work.
 
 ## Implement and Verify
 

@@ -35,9 +35,11 @@ unconfirmed landscape capture or an iPhone image as evidence for another target.
 
 ## Execute Through Current Capabilities
 
-Read matching Apple-provided `xcode-integration:` device guidance from the
-active skill inventory. Resolve current action schemas instead of
-assuming namespace names, parameter keys, or platform support.
+Use matching Apple-provided device guidance when installed. Let the active
+integration govern the session lifecycle, delegation and input method. When
+handing off an open session, give one operator exclusive access and agree who
+closes it. Resolve capabilities from current schemas. Keep coverage, evidence
+and product judgments with this audit.
 
 1. Match the workspace to the repository. Discover and record the original scheme,
    destination, and test plan if changing it; keep a suitable active selection.
@@ -53,7 +55,7 @@ assuming namespace names, parameter keys, or platform support.
    rules and fresh hierarchy/element coordinates. Inspect resulting state and
    image after each meaningful transition; stop a transition that leaves the app
    on an unexpected screen instead of tapping blindly.
-6. Always end sessions and stop runs created only for verification. Restore any
+6. End sessions and verification runs owned by this audit, even on failure. Restore any
    changed scheme, its test plan, then destination, and confirm the result. If
    another actor changed selection in the meantime, avoid overwriting it and
    report the final state.
@@ -65,7 +67,7 @@ do not add debug code or silently create persistent sample data during an audit.
 
 ## Evaluate Screens and Preserve Evidence
 
-Use `apple-hig-ui-guardian` for relevant HIG interpretation after images exist.
+Assess visible issues against Apple HIG, using `apple-hig-ui-guardian` if available.
 Prioritize crashes, blank/frozen primary screens, failed navigation, missing
 controls, clipping/overlap, unreadable text, broken presentation, placeholder
 content, and runtime errors correlated with visible failures. Separate product
