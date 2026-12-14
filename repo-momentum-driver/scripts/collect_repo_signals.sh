@@ -179,8 +179,8 @@ section "Potential Build/Test Entry Points"
 git ls-files --cached --others --exclude-standard \
   | awk '
       /(^|\/)(\.build|build|DerivedData|\.git|\.swiftpm|Pods|Carthage)(\/|$)/ { next }
-      /\.xcodeproj\/project\.pbxproj$/ {
-        sub(/\/project\.pbxproj$/, "")
+      /\.xcodeproj\/project\.(pbxproj|xcproj)$/ {
+        sub(/\/project\.(pbxproj|xcproj)$/, "")
         print "./" $0
         next
       }

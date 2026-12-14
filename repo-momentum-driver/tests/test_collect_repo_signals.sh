@@ -18,6 +18,9 @@ printf '// tracked\n' > "$repo/Sources/App.swift"
 printf '// ignored sample\n' > "$repo/ignored-cache/Sample/Package.swift"
 printf '// generated sample\n' > "$repo/.build/Hidden/Package.swift"
 git -C "$repo" add Package.swift .gitignore Sources/App.swift
+mkdir -p "$repo/Legacy.xcodeproj" "$repo/Apps/Modern.xcodeproj"
+touch "$repo/Legacy.xcodeproj/project.pbxproj" "$repo/Apps/Modern.xcodeproj/project.xcproj"
+git -C "$repo" add Legacy.xcodeproj Apps/Modern.xcodeproj
 git -C "$repo" commit -qm "Add fixture"
 
 output="$(bash "$collector" "$repo")"
@@ -30,6 +33,13 @@ if ! grep -Fxq './Package.swift' <<< "$entrypoints"; then
   echo "expected tracked Package.swift entrypoint" >&2
   exit 1
 fi
+
+for project in './Legacy.xcodeproj' './Apps/Modern.xcodeproj'; do
+  if ! grep -Fxq "$project" <<< "$entrypoints"; then
+    echo "missing project entrypoint: $project" >&2
+    exit 1
+  fi
+done
 
 if grep -Fq 'ignored-cache' <<< "$entrypoints"; then
   echo "ignored cache leaked into entrypoint discovery" >&2
