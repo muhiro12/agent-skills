@@ -5,102 +5,47 @@ description: Find and inspect official Apple sample projects for unfamiliar fram
 
 # Apple Sample Code Advisor
 
-## Overview
+Consult an official sample when it can resolve a specific question about app
+structure, framework adoption, target layout, entitlements, lifecycle or data
+flow. Skip sample discovery for routine work with a clear API contract.
 
-Use this skill when Apple sample projects can clarify the implementation shape. Treat Apple sample code as strong official implementation evidence, especially for app structure, framework integration, target layout, entitlements, data flow, and cross-surface examples.
+## Select evidence
 
-Use a directly relevant sample early when it resolves a concrete implementation question. Do not search for samples for routine fixes whose behavior and API contract are already clear. Prefer focused inspection of the matching framework or system surface over a broad sample survey.
+Use relevant Apple-provided Xcode guidance when available. Check the applicable
+HIG, Swift language guidance and framework contracts before adopting a sample
+pattern. A sample shows how the pieces fit in one app. Product requirements,
+the supported SDK and repository constraints determine what fits the target.
 
-Sample code is still sample code, not a specification. Prefer HIG for user-interface requirements, Swift.org and Swift documentation for language/API/concurrency requirements, and Apple framework documentation for API contracts. Use samples to understand how Apple composes those pieces in a working project.
+Use [the source map](references/source-map.md) to find current samples and
+evaluate cached versions. Start with Apple Developer Documentation and the
+Sample Code Library. Match the framework, platform and SDK before considering
+a preferred sample. A sibling repository is an optional read-only comparison.
 
-## Xcode guidance
+## Inspect a project
 
-Prefer task-relevant Apple-provided `xcode-integration:` plugin skills from the active skill inventory before applying local sample-code heuristics. Do not hardcode individual skill names. If no skill matches, continue normally.
+From the loaded skill directory, run `python3 scripts/sample_cache.py list`
+and `inspect <slug>` for a relevant cached sample. Check the official source
+when the cached version may be stale. If unchanged, record the completed
+check with `mark-checked <slug>`.
 
-## Cache operations
+Read [cache operations](references/cache-operations.md) before any cache
+mutation, including a freshness update. Fetch only when requested or when
+actual source would materially clarify the decision. For a large download,
+stale source download or replacement, obtain approval unless the user already
+requested that operation. Keep samples out of the product repository.
 
-Use the loaded skill's ignored `cache/` directory, outside the product repository.
-Fetch only when a concrete sample clarifies the current task. Read
-[cache operations](references/cache-operations.md) before fetching, replacing,
-registering, refreshing, pruning, or migrating cache contents. That reference
-owns the helper commands, authorization, locking, and recovery invariants.
+Inspect relevant entry points, manifests, targets, entitlements, models and
+tests. Skip unrelated files, generated trees, dependencies and build output.
+Read [the rubric](references/rubric.md) before applying the pattern. Identify
+the responsibility or lifecycle decision it demonstrates. Keep demo fixtures,
+placeholder data and simplified error handling out of production. Avoid
+wholesale copying.
 
-## Required References
+## Apply and report
 
-Read `references/rubric.md` before applying a sample to a repository decision.
-
-Read `references/source-map.md` when finding samples, resolving preferred reference samples, or deciding whether a cached sample may be stale.
-
-## Workflow Decision Tree
-
-### Find Candidate Samples
-
-1. Start from the user's framework, feature, platform, or architecture question.
-2. Search Apple Developer Documentation and the Sample Code Library first.
-3. Prefer recent samples tied to current SDKs, WWDC sessions, or current documentation pages.
-4. Check the local cache and `references/source-map.md` for preferred reference samples such as Wishlist and Origami before treating prose documentation as enough.
-5. Report candidate samples with what each can and cannot teach.
-
-### Inspect Cached Samples
-
-1. Run `scripts/sample_cache.py list` when a related sample may exist.
-2. If cached, run `scripts/sample_cache.py inspect <slug>` and read only the relevant files first: app entry point, scene/root view, model/data source, package manifest, entitlements, framework-specific files, tests, and sample fixtures.
-3. If the cached copy is stale or predates the relevant SDK/API, check the Apple page before relying on it. If the official source is unchanged, run `scripts/sample_cache.py mark-checked <slug>` to record the completed check without replacing source.
-4. Summarize project-level patterns separately from sample-specific shortcuts.
-
-### Fetch Or Refresh Samples
-
-1. Resolve the official Apple documentation page and download/archive URL.
-2. Use the cache script to fetch into `cache/samples/<slug>/source` under the loaded skill directory.
-3. Store metadata: title, Apple URL, source URL, fetched time, checked time, size, frameworks, and notes.
-4. If an existing cache entry would be replaced, require explicit user approval or an explicit user request.
-5. After fetching, inspect the shallow tree and key files before using the sample as evidence.
-
-### Lazy Fetch Policy
-
-- Fetch only when a task has a plausibly related Apple sample whose source would materially clarify implementation, or the user asks for a specific sample to be cached.
-- Prefer using an already cached current sample when it is fresh enough for the task.
-- If the sample is missing and related sample source would materially clarify the implementation, resolve the Apple page and perform an on-demand fetch before making strong architecture claims.
-- If a sample is large, stale, or would replace an existing cache entry, pause for explicit approval unless the user already requested that fetch or refresh.
-
-### Apply Sample Guidance
-
-1. Compare the sample's architecture to the current repository's actual constraints.
-2. Extract patterns, not code: target boundaries, data flow, framework setup, lifecycle handling, state ownership, file grouping, entitlement/capability wiring, and verification expectations.
-3. Keep product-specific models, sample fixtures, placeholder data, and demo shortcuts out of the target repository unless they express a reusable architecture decision.
-4. Combine sample evidence with `$apple-hig-ui-guardian` for UI choices and `$swift-code-guardian` for Swift API/concurrency/package choices.
-5. Explain whether the recommendation follows the sample directly, adapts it, or deliberately diverges from it.
-
-## Evidence Strength
-
-Use this order when evidence conflicts:
-
-1. Explicit user/product constraints and hard repository constraints.
-2. HIG, Swift official guidance, and Apple framework API documentation.
-3. Current Apple sample code projects.
-4. Current repository conventions.
-5. Local sibling repositories as read-only fallback examples.
-
-Apple samples should usually beat local sibling repositories for framework adoption and modern app structure, but they should not override HIG, Swift language rules, API contracts, or product-specific requirements.
-
-## Guardrails
-
-- Do not copy sample code wholesale into a product repository.
-- Do not treat old tutorials or samples as current without checking the Apple page.
-- Do not rely on sample fixtures, fake services, simplified error handling, or demo data as production architecture.
-- Do not scan every file in a large sample when a focused file set answers the question.
-- Do not recursively scan generated directories: `.build`, `build`, `DerivedData`, `.git`, `.swiftpm`, `Pods`, or `Carthage`.
-- Do not delete cached samples unless the user asked or `prune --apply` is explicitly chosen.
-- Do not claim a sample proves a universal rule; say what project context it demonstrates.
-
-## Output Contract
-
-Report concisely using localized headings:
-
-1. `Samples consulted`
-2. `Findings from Apple samples`
-3. `Application to this repository`
-4. `Verification`
-5. `Open decisions`
-
-For cache operations, include the cache path, command used, sample slug, fetched/refreshed date, and whether any cleanup was dry-run or applied.
+Explain what fits directly, what needs adapting and why. For UI and Swift
+decisions, use `apple-hig-ui-guardian` and `swift-code-guardian` when available
+or consult the applicable official sources directly. Report the samples,
+deciding evidence, relevant verification and remaining gaps. For cache work,
+include the path, command, slug, applicable timestamps and whether cleanup
+was a dry run or applied.

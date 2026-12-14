@@ -94,6 +94,10 @@ Keep tool/platform prerequisites distinct from owner-specific policy.
 If removing personal policy would remove the skill's intended behavior, identify
 it as a portable personal workflow rather than labeling it general. Preserve
 that role and resolve machine-dependent paths from explicit inputs or discovery.
+For a general specialist, check whether its own directory supplies the required
+instructions and helpers. Try the ordinary path without sibling skills or
+private checkouts. Keep optional advice optional. For an orchestrator, identify
+required collaborators and what remains possible when one is missing.
 Do not create duplicate general/personal editions without a concrete consumer.
 
 Review supporting references and UI prompts as well as entrypoints. Remove

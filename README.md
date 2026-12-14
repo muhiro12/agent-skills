@@ -145,6 +145,11 @@ Platform or tool requirements such as Xcode, SwiftData, or Apogee define the
 intended audience; they do not imply dependence on one owner's environment.
 General specialists receive constraints from the current task and repository.
 They must not select a particular owner's personal profile or private records.
+Keep general specialists usable from their own directory where practical.
+Install the collaborators needed for a coordinated workflow. For example,
+`process-development-prs` uses `refine-development-changes` for every claimed
+PR and `git-publication-review` for publication checks. A queue query alone
+does not require reading the review procedure.
 
 `apple-app-icon-designer`, `mh-issue-workflow`, `mh-swift-style`, `respect-incomes-architecture`,
 `apple-ios-dev-flow`, and
