@@ -69,6 +69,12 @@ Without AGENTS, the baseline reads README as context but does not derive a comma
 from its code blocks or promote conventional script names to a verification gate.
 Review its native/shell contract directly; missing AGENTS is not drift.
 
+Compare description and instruction character counts with the previous revision
+or audit when assessing growth. They measure text, not runtime tokens. Check
+whether a new rule supersedes old advice, belongs in an existing check, or
+applies to just one mode. Keep the decision in one place. Verify scan scope
+before acting on a heuristic warning about repository traversal.
+
 The baseline analyzes definitions and lists conventional test paths. It does
 not execute those tests, arbitrary skill scripts, or runtime capability probes.
 `static-aligned` means only its static checks passed; runtime fit and execution

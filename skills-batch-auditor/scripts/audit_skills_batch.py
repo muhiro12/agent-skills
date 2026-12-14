@@ -1045,12 +1045,20 @@ def needs_doc_source(records: list[SkillRecord]) -> bool:
     return False
 
 
-def has_generated_directory_guard(script_texts: dict[str, str]) -> bool:
-    if not script_texts:
-        return False
-
-    combined_script_text = "\n".join(script_texts.values()).lower()
-    return all(directory.lower() in combined_script_text for directory in GENERATED_DIRECTORIES)
+def needs_scan_review(script: str) -> bool:
+    # A recursive walk of one artifact says nothing about repository coverage.
+    roots = r"""(?:repo(?:_root)?|repository(?:_root)?|Path\.cwd\(\)|Path\(["']\.["']\))"""
+    scan = re.search(
+        rf"\b{roots}\.rglob\(|\bos\.walk\(\s*(?:{roots}|[\x22']\.[\x22'])\s*[,)]"
+        r"|\b(?:find\s+\.|rg\s+--files(?:\s+\.)?)(?=\s*(?:$|[;|&]))"
+        r"|\bfind\s+\.\s+-",
+        script,
+        re.MULTILINE,
+    )
+    lower = script.lower()
+    return bool(scan) and not all(
+        directory.lower() in lower for directory in GENERATED_DIRECTORIES
+    )
 
 
 def add_issue(issues: list[Issue], code: str, severity: str, summary_ja: str, fix_ja: str) -> None:
@@ -1745,6 +1753,8 @@ def enrich_portfolio_prioritization(
 def build_audit_evidence(skill: SkillRecord) -> dict[str, Any]:
     return {
         "scope": "static-definition-only",
+        "description_chars": len(skill.description),
+        "instruction_chars": len(skill.instructions),
         "runtime_tool_fit": "not-evaluated",
         "execution_evidence": "not-run",
         "declared_test_file_count": len(skill.declared_test_files),
@@ -1925,27 +1935,14 @@ def analyze_skill(skill: SkillRecord, ground_truth: dict[str, Any]) -> dict[str,
             fix_ja="`.build` など生成ディレクトリは最新RUNの必要範囲以外を再帰走査しないでください。",
         )
 
-    if skill.script_texts and not has_generated_directory_guard(skill.script_texts):
-        maybe_repo_scan = any(
-            token in lower_text
-            for token in [
-                "rglob(",
-                "os.walk(",
-                "find .",
-                "rg --files",
-            ]
+    if any(needs_scan_review(source) for source in skill.script_texts.values()):
+        add_issue(
+            issues,
+            code="generated_directory_guard_missing",
+            severity="drift",
+            summary_ja="リポジトリ全体を走査する可能性があります。",
+            fix_ja="対象範囲と既存の除外規則を確認し、不要な走査があれば範囲を絞ってください。",
         )
-        if maybe_repo_scan:
-            add_issue(
-                issues,
-                code="generated_directory_guard_missing",
-                severity="drift",
-                summary_ja="生成ディレクトリ除外のガードが読み取りづらい状態です。",
-                fix_ja=(
-                    "`.build/build/DerivedData/.git/.swiftpm/Pods/Carthage` を"
-                    "明示的に除外してください。"
-                ),
-            )
 
     if not issues:
         status = "aligned"
@@ -2366,6 +2363,10 @@ def format_markdown(result: dict[str, Any]) -> str:
     for item in result["drift_report"]:
         lines.append(f"- {item['status_label']} {item['name']}")
         lines.append(f"  - 意図: {item['intent']}")
+        evidence = item["audit_evidence"]
+        lines.append(
+            f"  - 説明 {evidence['description_chars']} 文字、本文 {evidence['instruction_chars']} 文字"
+        )
         lines.append(f"  - 判定範囲: {item['audit_evidence']['scope']}")
         lines.append(
             f"  - runtime/tool fit: {item['audit_evidence']['runtime_tool_fit']}"

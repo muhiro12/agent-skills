@@ -15,6 +15,33 @@ FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 class AuditSkillsBatchCLITests(unittest.TestCase):
     maxDiff = None
 
+    def test_scan_review_distinguishes_repository_and_artifact_walks(self):
+        check = self._load_script_module().needs_scan_review
+        for source in ('repo_root.rglob("*")', 'os.walk(".")', 'Path.cwd().rglob("*")',
+                       "find . -name '*.txt'", "rg --files ."):
+            self.assertTrue(check(source), source)
+        for source in ('artifact.rglob("*")', 'os.walk(logs)', "find ./fixtures -type f",
+                       "rg --files Sources", "find .build/ci/runs/current"):
+            self.assertFalse(check(source), source)
+
+    def test_description_and_instruction_sizes_are_independent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            repo = root / "repo"
+            repo.mkdir()
+            skills = root / "skills"
+            path = self._write_minimal_skill(skills, "size-example") / "SKILL.md"
+
+            def sizes():
+                report = self._run_json_with_roots(repo, skills)
+                return self._find_report_item(report, "size-example")["audit_evidence"]
+
+            before = sizes()
+            path.write_text(path.read_text().rstrip() + "追加")
+            after = sizes()
+            self.assertEqual(after["description_chars"], before["description_chars"])
+            self.assertEqual(after["instruction_chars"], before["instruction_chars"] + 2)
+
     def test_output_language_does_not_change_definition_health(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
