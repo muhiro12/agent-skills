@@ -134,13 +134,23 @@ def volatile_xcode_tool_labels(text: str) -> List[str]:
     return sorted(label for label in VOLATILE_XCODE_TOOL_LABELS if label in text)
 
 
+def is_local_data(path: str) -> bool:
+    # Match the directory itself too: an embedded repository stages as a gitlink.
+    parts = path.casefold().split("/")
+    return len(parts) >= 2 and parts[1] in {"records", "archives", "cache", "work"}
+
+
 def verify_repository(repo_root: Path) -> List[str]:
     issues = []
     files = tracked_files(repo_root)
     skill_names = tracked_skill_names(files)
 
-    if any(path == "external" or path.startswith("external/") for path in files):
+    if any(path.partition("/")[0].casefold() == "external" for path in files):
         issues.append("external/ content must remain untracked")
+        return issues
+
+    if any(is_local_data(path) for path in files):
+        issues.append("skill-owned local data must remain untracked")
         return issues
 
     for required_path in ("README.md", "scripts/verify_repository.sh"):

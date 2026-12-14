@@ -121,6 +121,23 @@ class VerifyRepositoryTests(unittest.TestCase):
             VERIFY.verify_repository(self.root),
         )
 
+    def test_rejects_staged_private_data_before_opening_it(self):
+        for directory in ("records", "archives", "cache", "work"):
+            with self.subTest(directory=directory):
+                path = f"example-skill/{directory}/tests/test_local.py"
+                self.write(path, "raise AssertionError()")
+                self.stage_all()
+                self.assertEqual(
+                    VERIFY.verify_repository(self.root),
+                    ["skill-owned local data must remain untracked"],
+                )
+                (self.root / path).unlink()
+
+    def test_detects_local_gitlinks_without_matching_documentation(self):
+        self.assertTrue(VERIFY.is_local_data("example-skill/Records"))
+        self.assertFalse(VERIFY.is_local_data("example-skill/references/records.md"))
+        self.assertFalse(VERIFY.is_local_data("example-skill/tests/fixtures/records/file"))
+
     def test_reports_prompt_that_invokes_another_skill(self):
         self.write(
             "example-skill/agents/openai.yaml",

@@ -196,7 +196,9 @@ The command uses the Git index as its inventory. It validates every tracked
 skill's frontmatter and `agents/openai.yaml`, checks the Included Skills list,
 compiles tracked Python, syntax-checks tracked shell files, runs tracked Python
 and shell tests, and checks both staged and unstaged diffs for whitespace errors.
-Tracked `external/` content is rejected. Ignored external skills, runtime skills,
+Verification rejects tracked `external/` and skill-level `records/`, `archives/`,
+`cache/`, and `work/` entries before opening skill files or running tests.
+This includes nested repository links. Ignored external skills, runtime skills,
 private records, archives, and caches are not traversed.
 
 ## One-time migration: Xcode plugin
