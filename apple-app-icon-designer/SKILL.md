@@ -43,22 +43,20 @@ the composition to carry into Composer. Search the shape library by object and
 animal, try flips and scale changes, and keep an editable composite for revision.
 Use other artwork only when the brief explicitly allows it.
 
-Plan for the owner's last edits in Icon Composer. Give each part that may
-move, scale, change color or change stacking order independently its own
-named layer and graphic. For example, keep five tally marks individually
-selectable so the owner can change one gap. Keep details that form a single
-silhouette together. Several layers can share one group.
+Set each component's intended size, angle and internal spacing in Keynote.
+Export shapes that share placement, color and depth as one graphic when
+the owner expects to adjust them together.
+For example, four parallel tally marks with fixed spacing can share one
+graphic. Keep a crossing stroke separate when it needs its own fill or depth.
+Split the parallel marks only when individual adjustment is part of the brief.
+Keep the source shapes editable for later geometry changes.
 
-For recolorable shapes, prefer neutral, opaque artwork on transparency and
-set the intended colors and gradients in each layer's Fill. Preserve artwork
-that needs intrinsic colors or texture. Check which appearances inherit the
-fill and which override it. Use Composition for position and scale. For edits
-such as rotation or changing a stroke's width, check the installed controls.
-If an edit needs source artwork, retain a separately editable original and
-explain how to replace that layer while preserving its registration.
+For recolorable components, use an opaque neutral silhouette on transparency.
+Choose white or black to suit the export workflow. Preserve intrinsic colors
+or textures when they carry detail the design needs.
 
-For Keynote PNG layers, duplicate the slide once per part, retain that part in
-place, set the background to No Fill, and export the working slides as PNGs
+For Keynote PNG layers, duplicate the slide once per component, retain all
+its shapes, set the background to No Fill, and export the working slides as PNGs
 with transparency. Check the actual pixel dimensions, transparent margins and
 visible content of each export. Keep the same canvas across layers so their
 registration survives import. For vector originals, use SVG when supported.
@@ -79,8 +77,14 @@ design trials with the owner's chosen materials.
 
 ## Assemble and check
 
-Import the parts into Icon Composer or work on a copy of the supplied
-`.icon`. Review placement offline first. For iOS, iPadOS and macOS, composite the
+Import each component as a named layer or work on a copy of the supplied
+`.icon`. Set the recommended position in Composition and the intended color
+or gradient in Fill. Check which appearances inherit or override it. Aim for
+a finished layout on first open. Reserve scale or angle adjustments for
+exceptions. If a control is unavailable, revise the component in the source
+and replace its graphic while preserving registration.
+
+Review placement offline first. For iOS, iPadOS and macOS, composite the
 [square layout guide](assets/ios-layout-guide.svg) over a copy of the full
 square preview, matching canvas edges. Use a local SVG-capable compositor.
 For example, with ImageMagick and a 1024 px square preview:
@@ -148,11 +152,10 @@ Compare the candidate with the destination's original file using both a raw
 diff and parsed JSON. Check that unchanged settings retain their original text
 and that changes to layer order, assets and appearance match the design.
 
-Before handing off an editable icon, test a copy. Move one repeated part,
-change its fill and render again. Check that the intended layer alone was
-edited, neighboring parts stayed in place and the overlap still works.
-Use a representative foreground part when nothing repeats. Deliver the
-unmodified candidate and identify any edits that require the source file.
+Before handoff, move and recolor a representative component on a copy and
+render it again. Check that its shapes move together, internal spacing holds
+and neighboring components keep their positions and fills. Deliver the
+recommended composition and identify edits that require the source file.
 
 When the owner accepts the composition and reserves color for a later pass,
 apply the chosen artwork and transforms to the existing editable icon. Keep
