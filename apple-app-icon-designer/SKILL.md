@@ -43,8 +43,21 @@ the composition to carry into Composer. Search the shape library by object and
 animal, try flips and scale changes, and keep an editable composite for revision.
 Use other artwork only when the brief explicitly allows it.
 
-Decide what will move, recolor or receive glass independently. For Keynote PNG
-layers, duplicate the composed slide once per part, retain just that part in
+Plan for the owner's last edits in Icon Composer. Give each part that may
+move, scale, change color or change stacking order independently its own
+named layer and graphic. For example, keep five tally marks individually
+selectable so the owner can change one gap. Keep details that form a single
+silhouette together. Several layers can share one group.
+
+For recolorable shapes, prefer neutral, opaque artwork on transparency and
+set the intended colors and gradients in each layer's Fill. Preserve artwork
+that needs intrinsic colors or texture. Check which appearances inherit the
+fill and which override it. Use Composition for position and scale. For edits
+such as rotation or changing a stroke's width, check the installed controls.
+If an edit needs source artwork, retain a separately editable original and
+explain how to replace that layer while preserving its registration.
+
+For Keynote PNG layers, duplicate the slide once per part, retain that part in
 place, set the background to No Fill, and export the working slides as PNGs
 with transparency. Check the actual pixel dimensions, transparent margins and
 visible content of each export. Keep the same canvas across layers so their
@@ -103,8 +116,9 @@ side, plus a native Home Screen-sized render. When comparing scale, spacing
 or tilt, keep the palette and materials constant so the shapes can be judged
 at a glance.
 
-Group parts that share a glass treatment. Adjust the background, tint and
-translucency against the actual silhouette. When matching an icon family,
+Start with a shared group for parts at the same depth with the same glass
+treatment. Split groups where the overlap or material needs it. Adjust the
+background, tint and translucency against the actual silhouette. When matching an icon family,
 render copies of its existing icons and inspect which surface carries the accent color, how layers
 are grouped, and the fill, translucency and shadow settings. Try those values
 on the new artwork and check highlights and overlapping edges in the default
@@ -134,12 +148,19 @@ Compare the candidate with the destination's original file using both a raw
 diff and parsed JSON. Check that unchanged settings retain their original text
 and that changes to layer order, assets and appearance match the design.
 
+Before handing off an editable icon, test a copy. Move one repeated part,
+change its fill and render again. Check that the intended layer alone was
+edited, neighboring parts stayed in place and the overlap still works.
+Use a representative foreground part when nothing repeats. Deliver the
+unmodified candidate and identify any edits that require the source file.
+
 When the owner accepts the composition and reserves color for a later pass,
 apply the chosen artwork and transforms to the existing editable icon. Keep
 the existing appearance settings as the starting point for handoff. Once the
 owner shares the recolored document, compare it with that exact baseline and
-render both at the same size and appearance. Use the observed changes and the
-owner's feedback to decide which lessons carry over to future icons.
+render both at the same size and appearance. Keep intentional exceptions
+such as an unusual hue or a guide crossing local to that design. Generalize
+only recurring workflow gaps or preferences the owner identifies as shared.
 
 When integration is requested, confirm the intended target selects the icon
 and build it. Deliver the actual files produced and identify the appearances
