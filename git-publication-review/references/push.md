@@ -48,9 +48,15 @@ full outgoing range. Stop after the audit for a review-only request.
 
 ## Push After the Gate Passes
 
+For each outgoing change, match the checks required by the task and repository
+to the candidate being pushed. Include earlier commits outside the latest fix.
+Where a behavior check is required, confirm that the evidence covers the
+action and its outcome. A clean content audit, successful build or source
+review alone leaves that check open. Reuse results unaffected by later edits.
+
 Push when the intended destination/ref and audience are established, the outgoing
 content has been inspected, no publication blocker remains, and required
-repository checks have passed or have an explicitly accepted exception. No
+checks have passed or have an explicitly accepted exception. No
 findings is not the same as no audit: unresolved visibility, incomplete relevant
 history, or uninspected outgoing artifacts leave the gate incomplete. Finish
 available checks and ask only for a material missing decision or permission.

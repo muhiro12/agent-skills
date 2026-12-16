@@ -126,6 +126,15 @@ Relate the changed behavior and failure paths to checks that actually exercise
 them. Repair missing behavior coverage where it is needed; do not add tests
 that only mirror implementation or impose exhaustive UI testing on a small edit.
 
+For a changed interaction, ask whether all supplied checks could still pass
+if the control changed alone, the effect arrived late or existing work reset.
+Inspect the actual before and after evidence for the candidate, including the
+affected content and the outcome of the next relevant action. A correct label
+can coexist with a wrong result. Separate static findings from verified
+behavior. If required evidence is missing, obtain it within scope or return
+the specific open check to the caller. On re-review, compare the corrected
+path with the original failure and check what should have stayed unchanged.
+
 When the user gives examples of past failures, use each relevant example to
 identify the same failure mode in the current scope. Inspect a real entry
 point or changed implementation where it could recur.

@@ -65,6 +65,30 @@ Not Now controls, then capture the underlying screen. Record whether observation
 use existing, empty, seeded, or unknown data. Use existing safe fixture routes;
 do not add debug code or silently create persistent sample data during an audit.
 
+## Verify a Live Transition
+
+For a change in timing, control wiring or state retention, follow one
+continuous interaction in the affected build. Separate launches, forced
+preferences and Previews establish initial appearance only.
+
+1. Start from distinctive, safe state that would reveal a reset, such as a
+   nondefault selection or an unsaved draft in a disposable fixture.
+2. Use the real control. Observe the affected content at the promised time.
+   For immediate changes, inspect it before dismissal, navigation or relaunch
+   can refresh it. For deferred changes, check both sides of the trigger.
+3. Compare the selected value, visible content and the result of a safe next
+   action. A heading can survive while its rows or their destinations reset.
+   Check the visible controls against the image and available hierarchy,
+   excluding offscreen neighbors. Check relevant open windows, focus or
+   scroll position when the changed code can recreate them.
+4. Exercise the reverse direction for reversible switches when safe. Restore
+   any setting changed for the check and cancel disposable drafts. Use only
+   authorized test state. Report blocked steps and any incomplete cleanup.
+
+Keep before, transition and result evidence together with the build, action,
+expected timing and observed differences. An obscured result stays unverified
+until another observation shows what occurred at the required time.
+
 ## Evaluate Screens and Preserve Evidence
 
 Assess visible issues against Apple HIG, using `apple-hig-ui-guardian` if available.

@@ -62,8 +62,12 @@ comparison explicit and continue independent work.
 ## Implement and Verify
 
 The session working with the user owns implementation, corrections and final
-verification. Review each completed unit, even on an implementation-only
-request. For behavior shared across surfaces, a past failure that could recur,
+verification. Before changing an interaction, identify the user action, when
+its effect should reach each affected surface and what must survive the
+change. Include behavior inherited from updated dependencies.
+
+Review each completed unit, even on an implementation-only request.
+For behavior shared across surfaces, a past failure that could recur,
 or an explicit independent-review request, delegate the review as follows.
 For routine, isolated edits, apply `refine-development-changes` directly.
 
@@ -73,6 +77,9 @@ For routine, isolated edits, apply `refine-development-changes` directly.
    applicable quality criteria and material constraints. Preserve the user's
    actual requirements. Leave out the planning transcript, the implementer's
    verdict and speculative diagnoses. Keep the candidate stable during review.
+   Supply the relevant test results and original runtime observations for that
+   candidate. If source review starts earlier, return the missing evidence to
+   the reviewer before closing the behavior check.
 2. Assess findings against the agreed intent. Fix confirmed in-scope issues in
    the original session and rerun affected checks. If retaining the behavior,
    give the reviewer the deciding evidence. Refer unresolved product choices
@@ -101,7 +108,9 @@ in the same repository style checks as the production change.
 | Library/package behavior | Relevant library/package tests and retained repository rules |
 | App, widget, watch, extension, or UI adapter | Build the affected surface |
 | Public API, persisted schema, wire format, products, adopter wiring | Relevant tests plus an affected consumer/surface build |
-| Navigation, lifecycle, persistence, sync, notifications, entitlements, visible UI | Add targeted runtime, logs, Preview, or live UI evidence for the actual risk |
+| Static presentation | Inspect the affected layout in a Preview or running app |
+| Control wiring, navigation, live updates or state retention | Exercise the changed path in the running app using targeted [interaction checks](../xcode-ui-smoke-auditor/SKILL.md#verify-a-live-transition) |
+| Runtime wiring for lifecycle, persistence, sync, notifications or entitlements | Exercise the relevant event and inspect the resulting state or logs |
 
 Before repeating a Simulator flow, trace the affected entry points to the code
 that decides the outcome. Check that changing that decision would fail a unit or
@@ -116,7 +125,10 @@ during one redesign do not by themselves justify a new XCUITest suite.
 
 Mixed changes need both relevant test and surface evidence. Do not infer runtime
 success from a build, visual acceptance from source, or release approval from a
-risk score. Report current-change failures separately from pre-existing failures.
+risk score. Report the action and observed outcome separately from code review.
+If a required interaction cannot be checked, identify the missing observation
+and keep that check open through handoff or publication review. Report
+current-change failures separately from pre-existing failures.
 
 A missing aggregate verify command does not prevent ordinary implementation.
 Derive proportionate checks from the real project/package/CI configuration and
